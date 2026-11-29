@@ -29,7 +29,7 @@ export const Route = createFileRoute("/play/tha-trenches")({
 });
 
 function gameAddress() {
-  return "https://tha-trenches-br.nimble-tulip-7686.chatgpt.site/";
+  return "https://play.second-line-clothing.com/";
 }
 
 function Trenches() {

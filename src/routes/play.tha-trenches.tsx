@@ -26,7 +26,7 @@ function Trenches() {
       <div className="grid md:grid-cols-[minmax(0,340px)_1fr] gap-8 items-center">
         <img src="/media/tha-trenches-cover.jpg" alt="Tha Trenches: BR, a Baton Rouge street at sunset" width="731" height="1280" className="order-2 md:order-1 w-full max-h-[600px] object-contain rounded-sm" />
         <section className="order-1 md:order-2">
-          <p className="text-primary uppercase tracking-widest text-sm">Baton Rouge · North Sherwood</p>
+          <p className="text-primary uppercase tracking-widest text-sm">Baton Rouge · Sherwood is just the beginning</p>
           <h1 className="text-4xl sm:text-6xl font-black mt-3">THA TRENCHES: BR</h1>
           <p className="mt-5 text-lg">Build your empire in Baton Rouge. Start in Sherwood.</p>
           <p className="mt-3 text-muted-foreground">Explore familiar streets and landmarks, meet the neighborhood, and make your next move. Sherwood is the first playable hood. Future updates are planned to open up hoods across Baton Rouge as you build your empire.</p>

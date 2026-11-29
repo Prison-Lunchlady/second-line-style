@@ -7,7 +7,7 @@ export const Route = createFileRoute("/play/tha-trenches")({
   head: () => ({
     meta: [
       { title: "Tha Trenches: BR | Second Line Clothing" },
-      { name: "description", content: "Explore North Sherwood in Tha Trenches: BR, a Baton Rouge street-life game from Haigler Digital." },
+      { name: "description", content: "Build your empire in Baton Rouge. Start in Sherwood, the first playable hood in Tha Trenches: BR from Haigler Digital." },
     ],
     links: [{ rel: "canonical", href: "https://second-line-clothing.com/play/tha-trenches" }],
   }),
@@ -28,8 +28,9 @@ function Trenches() {
         <section className="order-1 md:order-2">
           <p className="text-primary uppercase tracking-widest text-sm">Baton Rouge · North Sherwood</p>
           <h1 className="text-4xl sm:text-6xl font-black mt-3">THA TRENCHES: BR</h1>
-          <p className="mt-5 text-lg">Know the streets? Build your name in North Sherwood.</p>
-          <p className="mt-3 text-muted-foreground">Explore familiar streets and landmarks, meet the neighborhood, and make your next move. Early playtest for phones and computers. Free to play, no password required.</p>
+          <p className="mt-5 text-lg">Build your empire in Baton Rouge. Start in Sherwood.</p>
+          <p className="mt-3 text-muted-foreground">Explore familiar streets and landmarks, meet the neighborhood, and make your next move. Sherwood is the first playable hood. Future updates are planned to open up hoods across Baton Rouge as you build your empire.</p>
+          <p className="mt-3 text-muted-foreground">Early playtest for phones and computers. Free to play, no password required.</p>
           <p className="mt-5 text-sm text-muted-foreground">Mature themes: fictional violence, drug dealing, and crime.</p>
           {game ? <a href={game} className="inline-flex mt-6 min-h-12 items-center bg-primary text-primary-foreground px-7 py-3 font-bold rounded-sm">Jump off tha porch</a>
             : <p role="status" className="mt-6 border border-primary/50 rounded-sm p-4">The public playtest is being prepared. Check back here to play.</p>}

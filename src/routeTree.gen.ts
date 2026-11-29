@@ -33,6 +33,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductHomeAloneInBatonRougeTeeRouteImport } from './routes/product.home-alone-in-baton-rouge-tee'
 import { Route as ProductHomeAloneInBatonRougeHoodieRouteImport } from './routes/product.home-alone-in-baton-rouge-hoodie'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
+import { Route as PlayThaTrenchesRouteImport } from './routes/play.tha-trenches'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 
 const VideoSitemapDotxmlRoute = VideoSitemapDotxmlRouteImport.update({
@@ -157,6 +158,11 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
   path: '/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlayThaTrenchesRoute = PlayThaTrenchesRouteImport.update({
+  id: '/play/tha-trenches',
+  path: '/play/tha-trenches',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog_/$slug',
   path: '/blog/$slug',
@@ -186,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/video-sitemap.xml': typeof VideoSitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/play/tha-trenches': typeof PlayThaTrenchesRoute
   '/product/$slug': typeof ProductSlugRoute
   '/product/home-alone-in-baton-rouge-hoodie': typeof ProductHomeAloneInBatonRougeHoodieRoute
   '/product/home-alone-in-baton-rouge-tee': typeof ProductHomeAloneInBatonRougeTeeRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/video-sitemap.xml': typeof VideoSitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/play/tha-trenches': typeof PlayThaTrenchesRoute
   '/product/$slug': typeof ProductSlugRoute
   '/product/home-alone-in-baton-rouge-hoodie': typeof ProductHomeAloneInBatonRougeHoodieRoute
   '/product/home-alone-in-baton-rouge-tee': typeof ProductHomeAloneInBatonRougeTeeRoute
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/video-sitemap.xml': typeof VideoSitemapDotxmlRoute
   '/blog_/$slug': typeof BlogSlugRoute
+  '/play/tha-trenches': typeof PlayThaTrenchesRoute
   '/product/$slug': typeof ProductSlugRoute
   '/product/home-alone-in-baton-rouge-hoodie': typeof ProductHomeAloneInBatonRougeHoodieRoute
   '/product/home-alone-in-baton-rouge-tee': typeof ProductHomeAloneInBatonRougeTeeRoute
@@ -270,6 +279,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/video-sitemap.xml'
     | '/blog/$slug'
+    | '/play/tha-trenches'
     | '/product/$slug'
     | '/product/home-alone-in-baton-rouge-hoodie'
     | '/product/home-alone-in-baton-rouge-tee'
@@ -297,6 +307,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/video-sitemap.xml'
     | '/blog/$slug'
+    | '/play/tha-trenches'
     | '/product/$slug'
     | '/product/home-alone-in-baton-rouge-hoodie'
     | '/product/home-alone-in-baton-rouge-tee'
@@ -324,6 +335,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/video-sitemap.xml'
     | '/blog_/$slug'
+    | '/play/tha-trenches'
     | '/product/$slug'
     | '/product/home-alone-in-baton-rouge-hoodie'
     | '/product/home-alone-in-baton-rouge-tee'
@@ -352,6 +364,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VideoSitemapDotxmlRoute: typeof VideoSitemapDotxmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  PlayThaTrenchesRoute: typeof PlayThaTrenchesRoute
   ProductSlugRoute: typeof ProductSlugRoute
   ProductHomeAloneInBatonRougeHoodieRoute: typeof ProductHomeAloneInBatonRougeHoodieRoute
   ProductHomeAloneInBatonRougeTeeRoute: typeof ProductHomeAloneInBatonRougeTeeRoute
@@ -527,6 +540,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/play/tha-trenches': {
+      id: '/play/tha-trenches'
+      path: '/play/tha-trenches'
+      fullPath: '/play/tha-trenches'
+      preLoaderRoute: typeof PlayThaTrenchesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog_/$slug': {
       id: '/blog_/$slug'
       path: '/blog/$slug'
@@ -560,6 +580,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VideoSitemapDotxmlRoute: VideoSitemapDotxmlRoute,
   BlogSlugRoute: BlogSlugRoute,
+  PlayThaTrenchesRoute: PlayThaTrenchesRoute,
   ProductSlugRoute: ProductSlugRoute,
   ProductHomeAloneInBatonRougeHoodieRoute:
     ProductHomeAloneInBatonRougeHoodieRoute,

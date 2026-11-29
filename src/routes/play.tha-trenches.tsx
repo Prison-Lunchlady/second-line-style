@@ -62,6 +62,9 @@ function Trenches() {
         <a href="mailto:contact@haiglerdigital.com?subject=Tha%20Trenches%20music%20feature" className="inline-flex min-h-12 items-center mt-2 text-primary underline break-all">contact@haiglerdigital.com</a>
         <p><a href="tel:+12253297389" className="inline-flex min-h-12 items-center text-primary underline">(225) 329-7389</a></p>
       </section>
+      <p className="mt-6 text-sm text-muted-foreground">Game owner access:
+        <a href="https://play.second-line-clothing.com/admin/players" className="inline-flex min-h-11 items-center ml-1 underline underline-offset-4 text-primary hover:text-primary/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">Admin sign-in</a>
+      </p>
     </main>
     <SiteFooter />
   </div>;

@@ -47,9 +47,9 @@ function Trenches() {
           <p className="mt-3 text-muted-foreground">Explore familiar streets and landmarks, meet the neighborhood, and make your next move. Sherwood is the first playable hood. Future updates are planned to open up hoods across Baton Rouge as you build your empire.</p>
           <p className="mt-3 text-muted-foreground">Early playtest for phones and computers. Free to play, no password required.</p>
           <p className="mt-5 text-sm text-muted-foreground">Mature themes: fictional violence, drug dealing, and crime.</p>
-          {game ? <a href={game} className="inline-flex mt-6 min-h-12 items-center bg-primary text-primary-foreground px-7 py-3 font-bold rounded-sm">Jump off tha porch</a>
+          {game ? <a href={game} className="inline-flex mt-6 min-h-12 items-center bg-primary text-primary-foreground px-7 py-3 font-bold rounded-sm">Jump off tha porch / Play now!</a>
             : <p role="status" className="mt-6 border border-primary/50 rounded-sm p-4">The public playtest is being prepared. Check back here to play.</p>}
-          <p className="mt-4 text-sm text-muted-foreground">First download: about 90 MB. On a phone, turn sideways for the best view. Sound and volume controls are in Pause.</p>
+          <p className="mt-4 text-sm text-muted-foreground">On a phone, turn sideways for the best view. Sound and volume controls are in Pause.</p>
           <h2 className="mt-7 font-bold text-lg">Keep your progress</h2>
           <p className="mt-2 text-sm text-muted-foreground">Use Export save in the game to keep a backup. If you played through the private test link, export there first, then import your file in the permanent game. Clearing browser site data can erase browser saves.</p>
         </section>

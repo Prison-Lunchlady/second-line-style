@@ -59,7 +59,7 @@ function Trenches() {
         <p className="text-primary uppercase tracking-widest text-sm">Calling Baton Rouge artists</p>
         <h2 id="music-invitation" className="mt-2 text-2xl sm:text-3xl font-bold">Get your music featured in Tha Trenches: BR™</h2>
         <p className="mt-4">We’re looking for music from Baton Rouge artists to feature in the game. Get your music featured early for <strong>FREE!</strong> Payment will be required for future features.</p>
-        <p className="mt-4">Interested? Contact Haigler Digital:</p>
+        <a href="https://haiglerdigital.com/artists/submit" className="inline-flex mt-6 min-h-12 items-center justify-center bg-primary text-primary-foreground px-7 py-3 font-bold rounded-sm">Submit your music</a><p className="mt-4">Questions? Contact Haigler Digital:</p>
         <a href="mailto:contact@haiglerdigital.com?subject=Tha%20Trenches%20music%20feature" className="inline-flex min-h-12 items-center mt-2 text-primary underline break-all">contact@haiglerdigital.com</a>
         <p><a href="tel:+12253297389" className="inline-flex min-h-12 items-center text-primary underline">(225) 329-7389</a></p>
       </section>

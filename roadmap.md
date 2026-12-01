@@ -7,3 +7,4 @@
 - [x] Rename the two multi-area-code storefront products and slugs to Home Alone in the Boot.
 - [x] Add permanent old-URL redirects that preserve query strings.
 - [x] Verify all five editions, variant/cart mappings, metadata, sitemaps, tests, and build.
+- [x] Remove the expired November 2026 Black Friday storefront promotion and verify shipping, tests, and build.

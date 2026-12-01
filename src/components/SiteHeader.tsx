@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ShoppingCart } from "lucide-react";
+import { Search, ShoppingCart } from "lucide-react";
 import slMonogramWhite from "@/assets/SL_logo_white.png";
 import { useCart } from "@/lib/cart";
 
@@ -17,6 +17,7 @@ export function SiteHeader() {
           <li><Link to="/extras" className="hover:text-primary transition-colors">Extras</Link></li>
           <li><Link to="/" hash="about" className="hover:text-primary transition-colors">About</Link></li>
           <li><Link to="/" hash="contact" className="hover:text-primary transition-colors">Contact</Link></li>
+          <li><Link to="/search" aria-label="Search products" className="hover:text-primary transition-colors flex"><Search className="h-5 w-5 sm:h-6 sm:w-6" /></Link></li>
           <li>
             <button onClick={openCart} aria-label={`Open cart${totalItems > 0 ? ` (${totalItems} items)` : ""}`} className="relative hover:text-primary transition-colors">
               <ShoppingCart className="h-6 w-6" />

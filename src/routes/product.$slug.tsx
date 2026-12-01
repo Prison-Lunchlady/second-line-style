@@ -2,8 +2,10 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { productDescription, productImages } from "@/lib/seo";
-import { getProductBySlug, PRODUCTS, EXTRAS_PRODUCTS, variantPrice, priceRange, type Product } from "@/lib/products";
+import { getProductBySlug, variantPrice, priceRange, type Product } from "@/lib/products";
 import { useCart } from "@/lib/cart";
+import { relatedProducts } from "@/lib/catalog-search";
+import { CatalogResultCard } from "@/components/CatalogResultCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CartDrawer } from "@/components/CartDrawer";
@@ -160,7 +162,6 @@ function Countdown({ endsAt }: { endsAt: number }) {
 function ProductPage() {
   const { product: p } = Route.useLoaderData() as { product: Product };
   const { addToCart } = useCart();
-  const related = (p.collection === "hats" ? PRODUCTS : p.collection === "extras" ? EXTRAS_PRODUCTS : PRODUCTS).filter(item => item.slug !== p.slug).slice(0, 3);
   const homeAloneGarment = getHomeAloneGarment(p.slug);
   const [areaCode, setAreaCode] = useState<HomeAloneAreaCode>("225");
   const [selectedVariantId, setSelectedVariantId] = useState(p.variants[0].id);
@@ -171,7 +172,7 @@ function ProductPage() {
 
   useEffect(() => {
     if (!homeAloneGarment) return;
-    const requested = new URLSearchParams(window.location.search).get("area");
+    const requested = new URLSearchParams(window.location.search).get("area")?.replace(/"/g, "") ?? null;
     if (isHomeAloneAreaCode(requested)) setAreaCode(requested);
   }, [homeAloneGarment]);
 
@@ -220,7 +221,7 @@ function ProductPage() {
   useEffect(() => {
     if (preference !== "accepted") { lastView.current = null; return; }
     if (previewOnly) return;
-    const requested = new URLSearchParams(window.location.search).get("area");
+    const requested = new URLSearchParams(window.location.search).get("area")?.replace(/"/g, "") ?? null;
     if (homeAloneGarment && isHomeAloneAreaCode(requested) && requested !== areaCode) return;
     const id = shopVariant?.id ?? selectedVariant.id;
     const key = `${p.slug}:${id}`;
@@ -356,8 +357,8 @@ function ProductPage() {
         </section>}
         <section className="mt-16 border-t border-border pt-8" aria-label="More from this collection">
           <h2 className="text-xl font-bold uppercase">{p.collection === "extras" ? "More from Extras" : "More Louisiana Apparel"}</h2>
-          <ul className="mt-4 flex flex-wrap gap-6">
-            {related.map(item => <li key={item.slug}><Link to="/product/$slug" params={{ slug: item.slug }} className="text-primary underline underline-offset-4">{item.name}</Link></li>)}
+          <ul className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl">
+            {relatedProducts(p, homeAloneGarment ? areaCode : undefined).map(m => <li key={m.product.slug}><CatalogResultCard match={m} /></li>)}
           </ul>
         </section>
       </section>

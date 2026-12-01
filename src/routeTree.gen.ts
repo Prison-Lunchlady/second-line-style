@@ -13,6 +13,7 @@ import { Route as VideoSitemapDotxmlRouteImport } from './routes/video-sitemap[.
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SitemapIndexDotxmlRouteImport } from './routes/sitemap-index[.]xml'
 import { Route as ShreveportRouteImport } from './routes/shreveport'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as NewOrleansRouteImport } from './routes/new-orleans'
 import { Route as NatchitochesRouteImport } from './routes/natchitoches'
@@ -54,6 +55,11 @@ const SitemapIndexDotxmlRoute = SitemapIndexDotxmlRouteImport.update({
 const ShreveportRoute = ShreveportRouteImport.update({
   id: '/shreveport',
   path: '/shreveport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OurStoryRoute = OurStoryRouteImport.update({
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/natchitoches': typeof NatchitochesRoute
   '/new-orleans': typeof NewOrleansRoute
   '/our-story': typeof OurStoryRoute
+  '/search': typeof SearchRoute
   '/shreveport': typeof ShreveportRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -215,6 +222,7 @@ export interface FileRoutesByTo {
   '/natchitoches': typeof NatchitochesRoute
   '/new-orleans': typeof NewOrleansRoute
   '/our-story': typeof OurStoryRoute
+  '/search': typeof SearchRoute
   '/shreveport': typeof ShreveportRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -244,6 +252,7 @@ export interface FileRoutesById {
   '/natchitoches': typeof NatchitochesRoute
   '/new-orleans': typeof NewOrleansRoute
   '/our-story': typeof OurStoryRoute
+  '/search': typeof SearchRoute
   '/shreveport': typeof ShreveportRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -274,6 +283,7 @@ export interface FileRouteTypes {
     | '/natchitoches'
     | '/new-orleans'
     | '/our-story'
+    | '/search'
     | '/shreveport'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
@@ -302,6 +312,7 @@ export interface FileRouteTypes {
     | '/natchitoches'
     | '/new-orleans'
     | '/our-story'
+    | '/search'
     | '/shreveport'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
@@ -330,6 +341,7 @@ export interface FileRouteTypes {
     | '/natchitoches'
     | '/new-orleans'
     | '/our-story'
+    | '/search'
     | '/shreveport'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
@@ -359,6 +371,7 @@ export interface RootRouteChildren {
   NatchitochesRoute: typeof NatchitochesRoute
   NewOrleansRoute: typeof NewOrleansRoute
   OurStoryRoute: typeof OurStoryRoute
+  SearchRoute: typeof SearchRoute
   ShreveportRoute: typeof ShreveportRoute
   SitemapIndexDotxmlRoute: typeof SitemapIndexDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -398,6 +411,13 @@ declare module '@tanstack/react-router' {
       path: '/shreveport'
       fullPath: '/shreveport'
       preLoaderRoute: typeof ShreveportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/our-story': {
@@ -575,6 +595,7 @@ const rootRouteChildren: RootRouteChildren = {
   NatchitochesRoute: NatchitochesRoute,
   NewOrleansRoute: NewOrleansRoute,
   OurStoryRoute: OurStoryRoute,
+  SearchRoute: SearchRoute,
   ShreveportRoute: ShreveportRoute,
   SitemapIndexDotxmlRoute: SitemapIndexDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

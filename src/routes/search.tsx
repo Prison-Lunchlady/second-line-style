@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -7,10 +7,6 @@ import { CatalogResultCard } from "@/components/CatalogResultCard";
 import { searchCatalog } from "@/lib/catalog-search";
 
 export const Route = createFileRoute("/search")({
-  validateSearch: (search: Record<string, unknown>): { q?: string } => {
-    const q = typeof search["q"] === "string" ? search["q"].slice(0, 80) : "";
-    return q ? { q } : {};
-  },
   head: () => ({
     meta: [
       { title: "Search | Second Line Clothing" },
@@ -26,9 +22,8 @@ export const Route = createFileRoute("/search")({
 });
 
 function SearchPage() {
-  const { q = "" } = Route.useSearch();
-  const navigate = useNavigate({ from: "/search" });
-  const [text, setText] = useState(q);
+  const [text, setText] = useState("");
+  const [q, setQ] = useState("");
   const results = searchCatalog(q);
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -36,7 +31,7 @@ function SearchPage() {
       <CartDrawer />
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         <h1 className="text-2xl sm:text-3xl font-bold uppercase tracking-wide">Search</h1>
-        <form role="search" className="mt-6 flex gap-2" onSubmit={(e) => { e.preventDefault(); const v = text.trim(); void navigate({ to: ".", search: v ? { q: v } : {} }); }}>
+        <form role="search" className="mt-6 flex gap-2" onSubmit={(e) => { e.preventDefault(); setQ(text.trim()); }}>
           <label htmlFor="catalog-search" className="sr-only">Search products</label>
           <input id="catalog-search" type="search" value={text} maxLength={80} onChange={(e) => setText(e.target.value)} placeholder="Try hoodie, Barry Seal or 504" className="min-w-0 flex-1 bg-card border border-border rounded-sm px-3 py-2 text-base" />
           <button type="submit" className="shrink-0 bg-primary text-primary-foreground font-semibold uppercase tracking-wide px-4 py-2 rounded-sm">Search</button>

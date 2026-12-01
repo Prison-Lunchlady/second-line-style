@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { CartDrawer } from "@/components/CartDrawer";
+import slLogo from "@/assets/SL_logo_white.png";
+
+
 
 export const Route = createFileRoute("/play/tha-trenches")({
   head: () => ({
@@ -35,26 +35,55 @@ function gameAddress() {
 function Trenches() {
   const game = gameAddress();
   return <div className="min-h-screen bg-background text-foreground">
-    <SiteHeader /><CartDrawer />
-    <main className="max-w-5xl mx-auto px-5 py-10 sm:py-16">
-      <div className="grid md:grid-cols-[minmax(0,340px)_1fr] gap-8 items-center">
-        <img src="/media/tha-trenches-cover.jpg" alt="Tha Trenches: BR, a Baton Rouge street at sunset" width="731" height="1280" className="order-2 md:order-1 w-full max-h-[600px] object-contain rounded-sm" />
-        <section className="order-1 md:order-2">
-          <p className="text-primary uppercase tracking-widest text-sm">Baton Rouge · Sherwood is just the beginning</p>
-          <h1 className="text-4xl sm:text-6xl font-black mt-3">THA TRENCHES: BR™</h1>
-          <p className="mt-2 text-sm text-muted-foreground">By Haigler Digital</p>
-          <p className="mt-5 text-lg">Build your empire in Baton Rouge. Start in Sherwood.</p>
-          <p className="mt-3 text-muted-foreground">Explore familiar streets and landmarks, meet the neighborhood, and make your next move. Sherwood is the first playable hood. Future updates are planned to open up hoods across Baton Rouge as you build your empire.</p>
-          <p className="mt-3 text-muted-foreground">Early playtest for phones and computers. Free to play.</p>
-          <p className="mt-5 text-sm text-muted-foreground">Mature themes: fictional violence, drug dealing, and crime.</p>
-          {game ? <a href={game} className="inline-flex mt-6 min-h-12 items-center bg-primary text-primary-foreground px-7 py-3 font-bold rounded-sm">Jump off tha porch / Play now!</a>
-            : <p role="status" className="mt-6 border border-primary/50 rounded-sm p-4">The public playtest is being prepared. Check back here to play.</p>}
-          <p className="mt-4 text-sm text-muted-foreground">Wi-Fi recommended for the best experience. On a phone, turn sideways for the best view. Sound and volume controls are in Pause.</p>
-          <p className="mt-4"><a href="https://play.second-line-clothing.com/report-bug" className="inline-flex min-h-12 items-center text-primary underline">Report a bug</a></p>
-          <h2 className="mt-7 font-bold text-lg">Keep your progress</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Use Export save in the game to keep a backup. If you played through the private test link, export there first, then import your file in the permanent game. Clearing browser site data can erase browser saves.</p>
+    <header className="border-b border-white/10 bg-background">
+      <nav aria-label="Game navigation" className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
+        <a href="/" aria-label="Second Line Clothing home"><img src={slLogo} alt="Second Line Clothing" className="h-10 w-auto" /></a>
+        <div className="flex items-center gap-5 text-sm font-semibold">
+          <a href="/play/tha-trenches" aria-current="page" className="text-primary border-b-2 border-primary py-2">Play</a>
+          <a href="#music-invitation" className="text-muted-foreground hover:text-primary">Music</a>
+          <a href="/#shop" className="text-muted-foreground hover:text-primary">Clothing</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section aria-labelledby="game-title" className="relative overflow-hidden border-b border-primary/20">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-[1.1fr_0.9fr] md:items-center">
+          <div className="relative order-1 md:order-2 h-[210px] sm:h-[320px] md:h-[620px] overflow-hidden">
+            <img src="/media/tha-trenches-cover.jpg" alt="Tha Trenches: BR official cover, a Baton Rouge street at sunset" width="731" height="1280" fetchPriority="high" className="h-full w-full object-cover object-[50%_48%] md:object-contain" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent md:hidden" aria-hidden="true" />
+          </div>
+          <div className="relative order-2 md:order-1 px-5 pb-8 pt-1 md:py-16 md:pr-10">
+            <p className="text-primary uppercase tracking-[0.18em] text-xs font-bold">Free browser game · Beta</p>
+            <h1 id="game-title" className="text-4xl sm:text-6xl font-black leading-none mt-3">THA TRENCHES: BR<span className="text-lg align-top">™</span></h1>
+            <p className="mt-4 text-lg max-w-md">Your city. Your moves. Your empire.<br />Jump into the streets of Baton Rouge.</p>
+            <a href={game} className="flex w-full sm:w-fit mt-5 min-h-14 items-center justify-center gap-3 bg-primary text-primary-foreground px-8 py-4 text-lg font-extrabold rounded-sm hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><span aria-hidden="true">▶</span> Play now!</a>
+            <p className="mt-2 text-sm text-primary">Jump off tha porch.</p>
+            <p className="mt-4 text-sm text-muted-foreground">Phone or PC · Wi-Fi recommended<br />On your phone, turn sideways to play.</p>
+            <p className="mt-3 text-xs text-muted-foreground">Mature themes: fictional violence, drug dealing, and crime.</p>
+          </div>
+        </div>
+      </section>
+      <div className="max-w-5xl mx-auto px-5 py-10 sm:py-14">
+        <section aria-labelledby="city-heading">
+          <p className="text-primary text-xs uppercase tracking-widest">Made for Baton Rouge</p>
+          <h2 id="city-heading" className="text-3xl font-bold mt-2">Sherwood is just the beginning.</h2>
+          <p className="mt-3 text-muted-foreground max-w-2xl">Explore familiar streets and landmarks, meet the neighborhood, and build your empire. Sherwood is the first playable hood, with more Baton Rouge hoods planned.</p>
+          <div className="mt-6 grid sm:grid-cols-3 gap-5">
+            <div className="border-t border-primary/40 pt-4"><h3 className="font-bold text-lg">Explore the city</h3><p className="mt-2 text-sm text-muted-foreground">Recognize the streets. Find your next stop.</p></div>
+            <div className="border-t border-primary/40 pt-4"><h3 className="font-bold text-lg">Make your moves</h3><p className="mt-2 text-sm text-muted-foreground">Meet buyers, take jobs, and watch your heat.</p></div>
+            <div className="border-t border-primary/40 pt-4"><h3 className="font-bold text-lg">Build your empire</h3><p className="mt-2 text-sm text-muted-foreground">Stock your trap, hire your crew, and protect what’s yours.</p></div>
+          </div>
         </section>
-      </div>
+        <section aria-label="Play help" className="mt-9 border-y border-white/10 py-5">
+          <details><summary className="cursor-pointer font-semibold text-primary py-2">Playing on your phone or keeping your progress?</summary>
+            <div className="mt-3 text-sm text-muted-foreground space-y-3 max-w-2xl">
+              <p>Wi-Fi recommended. Turn your phone sideways. If Instagram or Facebook’s browser won’t rotate, use its menu to open the game in Safari or Chrome. Sound and volume controls are in Pause.</p>
+              <p>Use Export save in the game to keep a backup. Clearing browser site data can erase browser saves. Import your backup to restore progress or move to another device.</p>
+            </div>
+          </details>
+          <a href="https://play.second-line-clothing.com/report-bug" className="inline-flex min-h-12 items-center text-primary underline">Report a bug</a>
+        </section>
+
       <section aria-labelledby="music-invitation" className="mt-10 border border-primary/50 bg-primary/5 rounded-sm p-6 sm:p-8">
         <p className="text-primary uppercase tracking-widest text-sm">Calling Baton Rouge artists</p>
         <h2 id="music-invitation" className="mt-2 text-2xl sm:text-3xl font-bold">Get your music featured in Tha Trenches: BR™</h2>
@@ -63,7 +92,11 @@ function Trenches() {
         <a href="mailto:contact@haiglerdigital.com?subject=Tha%20Trenches%20music%20feature" className="inline-flex min-h-12 items-center mt-2 text-primary underline break-all">contact@haiglerdigital.com</a>
         <p><a href="tel:+12253297389" className="inline-flex min-h-12 items-center text-primary underline">(225) 329-7389</a></p>
       </section>
+      </div>
     </main>
-    <SiteFooter />
+    <footer className="border-t border-white/10 px-5 py-7 text-center text-sm text-muted-foreground">
+      <p>Tha Trenches: BR™ · By Haigler Digital</p><p className="mt-2">Second Line Clothing · Baton Rouge, Louisiana</p>
+      <a href="/#shop" className="inline-flex min-h-12 items-center text-primary underline">Explore Second Line Clothing</a>
+    </footer>
   </div>;
 }

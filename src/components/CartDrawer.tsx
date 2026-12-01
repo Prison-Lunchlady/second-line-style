@@ -1,8 +1,7 @@
 import { ShoppingCart, X, Trash2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
-import { shippingDollars, shippingProgress, SALE_SHIPPING_MESSAGE } from "@/lib/shipping";
-import { isSaleLive } from "@/lib/sale";
+import { shippingDollars, shippingProgress } from "@/lib/shipping";
 import { appendAttribution, getAttribution } from "@/lib/attribution";
 
 export function CartDrawer() {
@@ -10,7 +9,6 @@ export function CartDrawer() {
   if (!cartOpen) return null;
 
   const shipping = shippingProgress(cart);
-  const sale = isSaleLive();
   const total = shipping.subtotalCents / 100;
   const remaining = shippingDollars(shipping.remainingCents);
   const checkoutUrl = cart.length > 0
@@ -68,7 +66,7 @@ export function CartDrawer() {
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">Eligible US standard shipping on a subtotal of $150+ after discounts, before tax. This cart shows merchandise total only; discounts entered in Shopify checkout may change eligibility.</p>
             <p aria-live="polite" className="text-center text-sm font-bold text-primary">
-              {sale ? "15% off applied automatically at checkout. " + SALE_SHIPPING_MESSAGE : shipping.unlocked ? "FREE SHIPPING UNLOCKED!" : `Spend $${remaining} more to unlock FREE SHIPPING!`}
+              {shipping.unlocked ? "FREE SHIPPING UNLOCKED!" : `Spend $${remaining} more to unlock FREE SHIPPING!`}
             </p>
             <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className="block w-full py-3 bg-primary text-primary-foreground font-bold text-sm tracking-widest uppercase rounded-sm hover:brightness-110 transition-all text-center">
               Checkout

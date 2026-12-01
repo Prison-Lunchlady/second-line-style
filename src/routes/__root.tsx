@@ -10,6 +10,7 @@ import {
 
 import appCss from "../styles.css?url";
 import { CartProvider } from "@/lib/cart";
+import { AnalyticsConsentProvider } from "@/components/AnalyticsConsent";
 
 function NotFoundComponent() {
   return (
@@ -173,10 +174,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AnalyticsConsentProvider>
       <CartProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
       </CartProvider>
+      </AnalyticsConsentProvider>
     </QueryClientProvider>
   );
 }

@@ -3,6 +3,8 @@ import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 import { shippingDollars, shippingProgress } from "@/lib/shipping";
 import { appendAttribution, getAttribution } from "@/lib/attribution";
+import { getAnalytics } from "@/lib/ga4";
+import { analyticsLine } from "@/lib/ga4-catalog";
 
 export function CartDrawer() {
   const { cart, cartOpen, closeCart, removeFromCart, updateQty } = useCart();
@@ -27,9 +29,9 @@ export function CartDrawer() {
         </div>
         <div className="px-6 py-4 border-b border-border">
           <p aria-live="polite" className="text-sm font-semibold text-primary">
-            {sale ? SALE_SHIPPING_MESSAGE : shipping.unlocked ? "You’ve unlocked FREE SHIPPING!" : `You’re only $${remaining} away from FREE SHIPPING!`}
+            {shipping.unlocked ? "You’ve unlocked FREE SHIPPING!" : `You’re only $${remaining} away from FREE SHIPPING!`}
           </p>
-          {!sale && <progress aria-label="Progress toward $150 free shipping" max={15000} value={Math.min(15000, shipping.subtotalCents)} className="shipping-progress mt-3 block h-1.5 w-full overflow-hidden rounded-sm" />}
+          <progress aria-label="Progress toward $150 free shipping" max={15000} value={Math.min(15000, shipping.subtotalCents)} className="shipping-progress mt-3 block h-1.5 w-full overflow-hidden rounded-sm" />
         </div>
         {cart.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center text-muted-foreground gap-4">
@@ -68,7 +70,13 @@ export function CartDrawer() {
             <p aria-live="polite" className="text-center text-sm font-bold text-primary">
               {shipping.unlocked ? "FREE SHIPPING UNLOCKED!" : `Spend $${remaining} more to unlock FREE SHIPPING!`}
             </p>
-            <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className="block w-full py-3 bg-primary text-primary-foreground font-bold text-sm tracking-widest uppercase rounded-sm hover:brightness-110 transition-all text-center">
+            <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" onClick={() => {
+              const lines = cart.flatMap(item => {
+                const line = analyticsLine(item.id, item.price, item.qty);
+                return line ? [line] : [];
+              });
+              getAnalytics()?.track("checkout_click", lines);
+            }} className="block w-full py-3 bg-primary text-primary-foreground font-bold text-sm tracking-widest uppercase rounded-sm hover:brightness-110 transition-all text-center">
               Checkout
             </a>
             <Button variant="outline" onClick={closeCart} className="w-full h-11 font-bold text-sm tracking-widest uppercase rounded-sm hover:border-primary">

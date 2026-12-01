@@ -1,8 +1,11 @@
 import { Instagram } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import slMonogramWhite from "@/assets/SL_logo_white.png";
+import { Button } from "@/components/ui/button";
+import { useAnalyticsConsent } from "@/components/AnalyticsConsent";
 
 export function SiteFooter() {
+  const { reopen } = useAnalyticsConsent();
   return (
     <footer className="border-t border-border bg-card">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -25,7 +28,10 @@ export function SiteFooter() {
             <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true"><path d="M19.6 6.3a5.4 5.4 0 0 1-3.3-1.1 5.4 5.4 0 0 1-2-3.2H11v13.2a2.8 2.8 0 1 1-2-2.7V9.3a5.9 5.9 0 1 0 5 5.9V9.7a8.3 8.3 0 0 0 5 1.6V8.1a5.5 5.5 0 0 1-1.4-1.8z"/></svg>
           </a>
         </div>
-        <p className="text-xs text-muted-foreground tracking-wide">© {new Date().getFullYear()} Second Line Clothing. All rights reserved.</p>
+        <div className="text-center">
+          <p className="text-xs text-muted-foreground tracking-wide">© {new Date().getFullYear()} Second Line Clothing. All rights reserved.</p>
+          <Button variant="link" onClick={reopen} className="min-h-11 text-xs text-muted-foreground underline">Analytics preferences</Button>
+        </div>
       </div>
     </footer>
   );

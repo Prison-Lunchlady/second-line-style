@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { productDescription, productImages } from "@/lib/seo";
 import { getProductBySlug, PRODUCTS, EXTRAS_PRODUCTS, variantPrice, priceRange, type Product } from "@/lib/products";
@@ -10,6 +10,9 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { altForProduct } from "@/lib/image-alt";
 import { COMMUNITY_PHOTOS } from "@/lib/community";
+import { getAnalytics } from "@/lib/ga4";
+import { analyticsLine } from "@/lib/ga4-catalog";
+import { useAnalyticsConsent } from "@/components/AnalyticsConsent";
 import { editionVariants, fulfilledEditions, HOME_ALONE_EDITIONS, getHomeAloneEditionName, getHomeAloneGarment, getHomeAlonePreview, isHomeAloneAreaCode, type HomeAloneAreaCode } from "@/lib/home-alone-area-codes";
 
 const ORIGIN = "https://second-line-clothing.com";
@@ -211,6 +214,21 @@ function ProductPage() {
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
   };
+
+  const { preference } = useAnalyticsConsent();
+  const lastView = useRef<string | null>(null);
+  useEffect(() => {
+    if (preference !== "accepted") { lastView.current = null; return; }
+    if (previewOnly) return;
+    const requested = new URLSearchParams(window.location.search).get("area");
+    if (homeAloneGarment && isHomeAloneAreaCode(requested) && requested !== areaCode) return;
+    const id = shopVariant?.id ?? selectedVariant.id;
+    const key = `${p.slug}:${id}`;
+    if (lastView.current === key) return;
+    lastView.current = key;
+    const line = analyticsLine(id, currentPrice, 1);
+    if (line) getAnalytics()?.track("view_item", [line]);
+  }, [preference, p.slug, selectedVariant.id, shopVariant?.id, currentPrice, previewOnly, homeAloneGarment, areaCode]);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">

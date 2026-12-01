@@ -1,3 +1,5 @@
 # Architecture
+- Storefront GA4 uses one production-domain-only BASIC-consent runtime; only trusted catalog variant data enters view_item/add_to_cart/checkout_click, never Shopify-owned checkout/purchase events. Why: avoid pre-consent transmission, duplicate conversions, and saved-cart PII.
+- Disable GA4 enhanced-measurement history page views/automatic interactions in stream settings before relying on this storefront's event-only measurement; page views are intentionally not sent. Why: automatic Google events cannot be safely deduplicated or query-sanitized by the storefront.
 - Keep shipping eligibility arithmetic in the browser-safe shipping module, using integer cents; the local cart cannot observe Shopify checkout discounts.
 - Render the session-scoped shipping dialog only on the homepage using Radix focus management; preserve Shopify checkout links and cart storage.- Checkout UTM attribution lives in src/lib/attribution.ts, module memory only (no storage/cookies), captured on CartProvider mount; why: carry campaign source to Shopify without tracking state.

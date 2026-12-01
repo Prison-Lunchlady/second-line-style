@@ -1,4 +1,6 @@
 # Tasks
+- [x] Add production-only BASIC analytics consent and the three scoped storefront events.
+- [x] Verify consent/revocation, actual variant events, checkout preservation and existing tests.
 - [x] Add homepage-only session shipping offer with accessible dismissal.
 - [x] Add cents-based cart progress and checkout-adjacent eligibility notification.
 - [x] Test boundaries, session dismissal, desktop/mobile, and checkout preservation.

@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { captureLandingAttribution } from "@/lib/attribution";
 import { VARIANT_PRICE_BY_ID, getProductBySlug } from "@/lib/products";
+import { getAnalytics } from "@/lib/ga4";
+import { analyticsLine } from "@/lib/ga4-catalog";
 
 export type CartItem = {
   id: string;
@@ -71,6 +73,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return [...prev, item];
       });
       setCartOpen(true);
+      const line = analyticsLine(item.id, item.price, item.qty);
+      if (line) getAnalytics()?.track("add_to_cart", [line]);
     },
     removeFromCart: (id) => setCart((prev) => prev.filter((i) => i.id !== id)),
     updateQty: (id, qty) => setCart((prev) => prev.map((i) => i.id === id ? { ...i, qty } : i)),

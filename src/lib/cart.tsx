@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { captureLandingAttribution } from "@/lib/attribution";
 import { VARIANT_PRICE_BY_ID, getProductBySlug } from "@/lib/products";
 
 export type CartItem = {
@@ -30,6 +31,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    captureLandingAttribution();
     try {
       const raw = typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
       if (raw) setCart(

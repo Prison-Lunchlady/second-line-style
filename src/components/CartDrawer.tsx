@@ -3,6 +3,7 @@ import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 import { shippingDollars, shippingProgress, SALE_SHIPPING_MESSAGE } from "@/lib/shipping";
 import { isSaleLive } from "@/lib/sale";
+import { appendAttribution, getAttribution } from "@/lib/attribution";
 
 export function CartDrawer() {
   const { cart, cartOpen, closeCart, removeFromCart, updateQty } = useCart();
@@ -13,7 +14,7 @@ export function CartDrawer() {
   const total = shipping.subtotalCents / 100;
   const remaining = shippingDollars(shipping.remainingCents);
   const checkoutUrl = cart.length > 0
-    ? `https://second-line-clothing.myshopify.com/cart/${cart.map((i) => `${i.id}:${i.qty}`).join(",")}`
+    ? appendAttribution(`https://second-line-clothing.myshopify.com/cart/${cart.map((i) => `${i.id}:${i.qty}`).join(",")}`, getAttribution())
     : "#";
 
   return (

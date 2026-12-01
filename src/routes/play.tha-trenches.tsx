@@ -48,9 +48,8 @@ function Trenches() {
     <main>
       <section aria-labelledby="game-title" className="relative overflow-hidden border-b border-primary/20">
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1.1fr_0.9fr] md:items-center">
-          <div className="relative order-1 md:order-2 h-[210px] sm:h-[320px] md:h-[620px] overflow-hidden">
-            <img src="/media/tha-trenches-cover.jpg" alt="Tha Trenches: BR official cover, a Baton Rouge street at sunset" width="731" height="1280" fetchPriority="high" className="h-full w-full object-cover object-[50%_48%] md:object-contain" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent md:hidden" aria-hidden="true" />
+          <div className="relative order-1 md:order-2 h-[280px] sm:h-[360px] md:h-[620px] overflow-hidden">
+            <img src="/media/tha-trenches-cover.jpg" alt="Tha Trenches: BR official cover, a Baton Rouge street at sunset" width="731" height="1280" fetchPriority="high" className="h-full w-full object-contain" />
           </div>
           <div className="relative order-2 md:order-1 px-5 pb-8 pt-1 md:py-16 md:pr-10">
             <p className="text-primary uppercase tracking-[0.18em] text-xs font-bold">Free browser game · Beta</p>

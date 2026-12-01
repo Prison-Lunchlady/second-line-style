@@ -19,6 +19,20 @@ export function SiteFooter() {
           <Link to="/blog" className="hover:text-primary transition-colors">Journal</Link>
           <Link to="/faq" className="hover:text-primary transition-colors">FAQ</Link>
         </nav>
+        <div className="flex flex-col items-center gap-2 rounded-md border border-border bg-background/60 px-4 py-3 text-center">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-foreground">Join the Second Line</h2>
+          <p className="text-xs text-muted-foreground">New drops, restocks and exclusive offers.</p>
+          <Button asChild size="sm" className="mt-1">
+            <a
+              href="https://second-line-clothing.myshopify.com/pages/join-the-second-line#contact_form"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Join the email list (opens in a new tab)"
+            >
+              Join the email list
+            </a>
+          </Button>
+        </div>
         <div className="flex items-center gap-4">
           <a href="https://www.instagram.com/second_line_clothing?igsh=MXE3YXFxc3F1MHFnaQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2 hover:text-primary transition-colors"><Instagram className="h-5 w-5" /></a>
           <a href="https://www.facebook.com/profile.php?id=61590223002408" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2 hover:text-primary transition-colors">

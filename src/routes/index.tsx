@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CommunityGallery } from "@/components/CommunityGallery";
-import { PRODUCTS, BATON_ROUGE_PRODUCTS, NEW_ORLEANS_PRODUCTS } from "@/lib/products";
+import { PRODUCTS, BATON_ROUGE_PRODUCTS, FEATURED_RELISTED_SLUG, NEW_ORLEANS_PRODUCTS } from "@/lib/products";
 import { collectionSchema } from "@/lib/seo";
 import { ProductCard } from "@/components/ProductCard";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -66,6 +66,18 @@ function Index() {
           <h2 className="text-4xl sm:text-5xl font-black tracking-tight" style={{ fontFamily: "var(--font-display)" }}>THE <span className="text-primary">DROP</span></h2>
           <div className="mt-3 h-0.5 w-24 mx-auto bg-secondary" />
         </div>
+
+        {(() => {
+          const fafo = PRODUCTS.find((x) => x.slug === FEATURED_RELISTED_SLUG);
+          return fafo ? (
+            <div id="back-on-the-lineup" className="mb-20">
+              <div className="mb-8 text-center">
+                <h3 className="text-2xl sm:text-3xl font-black tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Back on the <span className="text-primary">lineup</span></h3>
+              </div>
+              <div className="max-w-sm mx-auto"><ProductCard p={fafo} /></div>
+            </div>
+          ) : null;
+        })()}
 
         <div className="mb-20">
           <div className="mb-10 text-center">

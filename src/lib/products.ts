@@ -511,27 +511,26 @@ const RAW: Omit<Product, "slug">[] = [
   },
 ];
 
-// Delisted from the storefront but kept here (with Shopify variant IDs) so the
-// product data is preserved and can be re-listed later without recreation.
-const HIDDEN_PRODUCTS: Omit<Product, "slug">[] = [
+// Re-listed products (original Shopify variant IDs preserved; per-size prices match Shopify).
+const RELISTED_PRODUCTS: Omit<Product, "slug">[] = [
   {
     name: "FAFO Red Hot Sermon Incoming Tee", price: 25, image: redHotSermon,
     sizeGuideImage: redHotSermonFrontBack,
-    description: "Some headlines deserve a commemorative T-shirt. Inspired by one of the wildest Louisiana news stories in recent memory, the FAFO – Red Hot Sermon Incoming tee turns an unforgettable moment into a vintage fight poster worthy of the main event. Premium heather gray unisex tee with a large front graphic and small Second Line Clothing logo on the upper back. Designed in Louisiana.",
+    description: "A vintage fight-poster style graphic tee from Second Line Clothing. Premium heather gray unisex tee with a large front graphic and small Second Line Clothing logo on the upper back. Designed in Louisiana.",
     variants: [
       { label: "Sport Grey / S", id: "53395387154726", image: redHotSermon },
       { label: "Sport Grey / M", id: "53395387187494", image: redHotSermon },
       { label: "Sport Grey / L", id: "53395387220262", image: redHotSermon },
       { label: "Sport Grey / XL", id: "53395387253030", image: redHotSermon },
-      { label: "Sport Grey / 2XL", id: "53395387285798", image: redHotSermon },
-      { label: "Sport Grey / 3XL", id: "53395387318566", image: redHotSermon },
-      { label: "Sport Grey / 4XL", id: "53395387351334", image: redHotSermon },
-      { label: "Sport Grey / 5XL", id: "53395387384102", image: redHotSermon },
+      { label: "Sport Grey / 2XL", id: "53395387285798", image: redHotSermon, price: 26 },
+      { label: "Sport Grey / 3XL", id: "53395387318566", image: redHotSermon, price: 28 },
+      { label: "Sport Grey / 4XL", id: "53395387351334", image: redHotSermon, price: 32 },
+      { label: "Sport Grey / 5XL", id: "53395387384102", image: redHotSermon, price: 38 },
     ],
   },
 ];
 
-const ALL_PRODUCTS: Product[] = RAW.map((p) => applyVariantPrices({ ...p, slug: slugify(p.name) }));
+const ALL_PRODUCTS: Product[] = [...RAW, ...RELISTED_PRODUCTS].map((p) => applyVariantPrices({ ...p, slug: slugify(p.name) }));
 
 export function isProductAvailable(p: Product, now: number = Date.now()): boolean {
   return p.availableUntil == null || now < p.availableUntil;
@@ -543,6 +542,8 @@ export const FALL_PRODUCTS = PRODUCTS.filter((p) => p.garment);
 export const BATON_ROUGE_PRODUCTS = PRODUCTS.filter(p => p.collection !== "new-orleans");
 export const NEW_ORLEANS_PRODUCTS = PRODUCTS.filter(p => p.collection === "new-orleans")
   .sort((a, b) => (a.name === "NOLA Nuke Tee" ? -1 : b.name === "NOLA Nuke Tee" ? 1 : 0));
+
+export const FEATURED_RELISTED_SLUG = slugify("FAFO Red Hot Sermon Incoming Tee");
 
 export function getProductBySlug(slug: string): Product | undefined {
   return [...PRODUCTS, ...EXTRAS_PRODUCTS, ...HAT_PRODUCTS].find((p) => p.slug === slug);
@@ -830,7 +831,7 @@ export const EXTRAS_PRODUCTS: Product[] = EXTRAS_RAW.map((p) => ({
 
 /** Current price for every Shopify variant ID across all collections (including retired). Used to reconcile cached cart prices. */
 export const VARIANT_PRICE_BY_ID: Record<string, number> = Object.fromEntries(
-  [...ALL_PRODUCTS, ...EXTRAS_PRODUCTS, ...HAT_PRODUCTS, ...RETIRED_HAT_PRODUCTS, ...HIDDEN_PRODUCTS].flatMap((p) =>
+  [...ALL_PRODUCTS, ...EXTRAS_PRODUCTS, ...HAT_PRODUCTS, ...RETIRED_HAT_PRODUCTS].flatMap((p) =>
     p.variants.map((v) => [v.id, variantPrice(p, v)] as const),
   ),
 );

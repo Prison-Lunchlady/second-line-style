@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "run_id": "01a25ce6-1f45-72a7-8ef1-06dc5099ceb1",
+  "refreshed_at": "2026-12-09T22:23:58.754432169Z",
+  "period": "December 2 to December 9, 2026",
+  "window": {
+    "from": "2026-12-02",
+    "to": "2026-12-09",
+    "visits": 509
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "shirts-on-game-page",
+      "title": "Show shirts you can buy on the game page",
+      "status": "open",
+      "why": "None of the 417 visits that land on the game page open a shirt or any other store page.",
+      "problem": "Game page visitors never reach a shirt",
+      "cause": "The game page shows only the game and a music call, with no shirt on it, so visitors who come to play never see anything to buy.",
+      "kind": "feature",
+      "target": {
+        "metric": "Orders completed at Shopify checkout each week",
+        "window_days": 14
+      },
+      "cta": "Put shirts on the game page",
+      "change": "Add a row of Baton Rouge tees with prices below Play now!, so players can open a shirt and add it to their cart.",
+      "message": "Add a row of Baton Rouge shirts with photos and prices to the Tha Trenches game page, just below the \"Play now!\" button, each linking to its shirt page so players can add it to their cart. Right now none of the 417 visits that landed on the game page this week opened a shirt or any store page. This is step shirts-on-game-page in .lovable/north-star/next-steps.json.",
+      "journey_step": "Arrived at the site",
+      "context": "Week Dec 2-9, 2026: 509 visits (none looked automated), 417 landed on /play/tha-trenches and 0 of them opened another page of the site; 79 visits tapped \"Play now!\" (which leaves for the game's own address) and 5 tapped the \"Clothing\" link in its header. Most of these visits came from Instagram (147) and Facebook (264), almost all on phones (457 of 509 visits). Reuse the existing product card and the Baton Rouge collection from the products list; keep the page fast on phones. The home page and cart drawer already handle add to cart and Shopify checkout."
+    },
+    {
+      "id": "shipping-offer-without-popup",
+      "title": "Show the free-shipping offer without covering the shop",
+      "status": "open",
+      "problem": "Home page visitors meet a popup before they see any shirt",
+      "cause": "On arrival a full-screen free-shipping popup covers the home page, so visitors must close it before they can see or tap a shirt.",
+      "kind": "change",
+      "target": {
+        "metric": "Orders completed at Shopify checkout each week",
+        "window_days": 14
+      },
+      "cta": "Turn the popup into a banner",
+      "change": "Show the $150 free-shipping offer as a thin bar above the header, so visitors see shirts at once.",
+      "message": "Replace the full-screen \"FREE SHIPPING ON ORDERS $150+\" popup on the home page with a slim bar above the header that shows the same offer, so visitors see the shirts as soon as they arrive. The popup covers the whole shop on every first visit. This is step shipping-offer-without-popup in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened the store home page",
+      "context": "Week Dec 2-9, 2026: 79 visits landed on the home page and 13 of them opened another page; 22 visits tapped \"GOT IT\" and 4 the close button on the popup. The home page code changed on Dec 4 and that change is not published yet, so this step rests on the code, not on where visits stop. No visits looked automated. Keep the free-shipping note in the cart drawer as it is."
+    },
+    {
+      "id": "connect-meta-ads",
+      "title": "Promote your shirts on Facebook and Instagram",
+      "status": "open",
+      "why": "147 visits this week came from Instagram and 264 from Facebook, and nearly all of them went to the game page.",
+      "problem": "Facebook and Instagram visitors arrive for the game, not for shirts",
+      "cause": "The app has no ads that send Facebook and Instagram users straight to a shirt page.",
+      "kind": "change",
+      "target": {
+        "metric": "Orders completed at Shopify checkout each week",
+        "window_days": 28
+      },
+      "cta": "Connect Meta ads",
+      "change": "Create a campaign that links to the Baton Rouge shirts, so local shoppers land on a shirt they can buy.",
+      "message": "Connect Meta ads and help me create campaigns promoting Second Line Clothing apparel on Facebook and Instagram, with conversion tracking.\nSend each ad straight to a shirt page or the shop section, not the game page: this week 147 visits came from Instagram and 264 from Facebook, and almost all landed on the game page. Ask me for my budget and which shirts to promote. This is step connect-meta-ads in .lovable/north-star/next-steps.json.",
+      "context": "Week Dec 2-9, 2026: 509 visits, 457 on phones; 417 visits landed on the game page. Orders are completed at Shopify checkout (the cart sends visitors to the Shopify cart with attribution added). Use the Meta ads connector; budget and which shirts to promote come from the builder."
+    }
+  ]
+}

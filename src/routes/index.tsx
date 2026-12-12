@@ -67,6 +67,16 @@ function Index() {
           <div className="mt-3 h-0.5 w-24 mx-auto bg-secondary" />
         </div>
 
+        <section aria-labelledby="tha-trenches-feature" className="mb-20 rounded-sm border border-primary/40 bg-card px-6 py-10 text-center sm:px-10">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">225 · 504 · 337 · 985 · 318</p>
+          <h3 id="tha-trenches-feature" className="mt-4 text-2xl sm:text-4xl font-black uppercase tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Tha Trenches <span className="text-primary">Area Code Collection</span></h3>
+          <p className="mt-4 text-lg text-muted-foreground">Three digits. Whole different story.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Fifteen tees, long sleeves and hoodies for the real Louisiana. Not the tourist version.</p>
+          <Link to="/tha-trenches-collection" className="mt-7 inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-bold uppercase tracking-widest text-primary-foreground transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            Shop Tha Trenches <ArrowRight className="h-4 w-4" />
+          </Link>
+        </section>
+
         {(() => {
           const fafo = PRODUCTS.find((x) => x.slug === FEATURED_RELISTED_SLUG);
           return fafo ? (

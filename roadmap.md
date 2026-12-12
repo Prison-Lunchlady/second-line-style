@@ -8,3 +8,6 @@
 - [x] Add permanent old-URL redirects that preserve query strings.
 - [x] Verify all five editions, variant/cart mappings, metadata, sitemaps, tests, and build.
 - [x] Remove the expired November 2026 Black Friday storefront promotion and verify shipping, tests, and build.
+- [x] Add all 15 Tha Trenches products with the 36 supplied mockups and 180 verified variants.
+- [x] Add the grouped collection page, homepage entry, shop navigation and sitemap entry.
+- [x] Verify search, color/front/back switching, cart permalink, mobile/desktop, tests and build; do not publish.

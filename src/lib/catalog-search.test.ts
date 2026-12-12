@@ -14,7 +14,7 @@ describe("catalog search", () => {
   });
   it("maps fulfilled area codes onto existing Home Alone listings", () => {
     const r = searchCatalog("504 hoodie");
-    assert.deepEqual(r, [{ product: get("home-alone-in-the-boot-hoodie"), area: "504" }]);
+    assert.deepEqual(r.find((m) => m.product.slug === "home-alone-in-the-boot-hoodie"), { product: get("home-alone-in-the-boot-hoodie"), area: "504" });
     assert.ok(searchCatalog("home alone").every((m) => !m.area));
   });
   it("includes extras in search only", () => assert.equal(slugs("extras").length, EXTRAS_PRODUCTS.length));

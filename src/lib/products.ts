@@ -1,4 +1,5 @@
 import fallProducts from "./fall-products.json";
+import { THA_TRENCHES_PRODUCTS } from "./tha-trenches";
 import nukeMockupAsset from "@/assets/nuke_mockup.png.asset.json";
 import nukeBlackAsset from "@/assets/nuke_black.png.asset.json";
 import nukeGreenAsset from "@/assets/nuke_green.png.asset.json";
@@ -161,10 +162,10 @@ export type Product = {
   coverImage?: string;
   availableUntil?: number;
   sizeGuideImage?: string;
-  collection?: "extras" | "hats" | "new-orleans";
+  collection?: "extras" | "hats" | "new-orleans" | "tha-trenches";
   gallery?: string[];
   wideImage?: boolean;
-  garment?: "hoodie" | "long-sleeve";
+  garment?: "tee" | "hoodie" | "long-sleeve";
   sizeChart?: (string | number)[][];
 };
 
@@ -530,7 +531,7 @@ const RELISTED_PRODUCTS: Omit<Product, "slug">[] = [
   },
 ];
 
-const ALL_PRODUCTS: Product[] = [...RAW, ...RELISTED_PRODUCTS].map((p) => applyVariantPrices({ ...p, slug: slugify(p.name) }));
+const ALL_PRODUCTS: Product[] = [...RAW, ...RELISTED_PRODUCTS, ...THA_TRENCHES_PRODUCTS].map((p) => applyVariantPrices({ ...p, slug: slugify(p.name) }));
 
 export function isProductAvailable(p: Product, now: number = Date.now()): boolean {
   return p.availableUntil == null || now < p.availableUntil;
@@ -539,7 +540,7 @@ export function isProductAvailable(p: Product, now: number = Date.now()): boolea
 export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((p) => isProductAvailable(p));
 export const FALL_PRODUCTS = PRODUCTS.filter((p) => p.garment);
 
-export const BATON_ROUGE_PRODUCTS = PRODUCTS.filter(p => p.collection !== "new-orleans");
+export const BATON_ROUGE_PRODUCTS = PRODUCTS.filter(p => p.collection !== "new-orleans" && p.collection !== "tha-trenches");
 export const NEW_ORLEANS_PRODUCTS = PRODUCTS.filter(p => p.collection === "new-orleans")
   .sort((a, b) => (a.name === "NOLA Nuke Tee" ? -1 : b.name === "NOLA Nuke Tee" ? 1 : 0));
 

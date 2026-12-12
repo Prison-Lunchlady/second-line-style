@@ -95,7 +95,7 @@ export const Route = createFileRoute("/product/$slug")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: ORIGIN },
-              { "@type": "ListItem", position: 2, name: p.collection === "hats" ? "Hats" : p.collection === "extras" ? "Extras" : "Louisiana Graphic Tees", item: p.collection === "hats" ? `${ORIGIN}/hats` : p.collection === "extras" ? `${ORIGIN}/extras` : `${ORIGIN}/#shop` },
+              { "@type": "ListItem", position: 2, name: p.collection === "hats" ? "Hats" : p.collection === "extras" ? "Extras" : p.collection === "tha-trenches" ? "Tha Trenches Area Code Collection" : "Louisiana Graphic Tees", item: p.collection === "hats" ? `${ORIGIN}/hats` : p.collection === "extras" ? `${ORIGIN}/extras` : p.collection === "tha-trenches" ? `${ORIGIN}/tha-trenches-collection` : `${ORIGIN}/#shop` },
               { "@type": "ListItem", position: 3, name: p.name, item: url },
             ],
           }),
@@ -247,8 +247,8 @@ function ProductPage() {
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 w-full">
-        <Link to={p.collection === "hats" ? "/hats" : p.collection === "extras" ? "/extras" : "/"} hash={p.collection === "new-orleans" ? "new-orleans" : p.collection ? undefined : "shop"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
-          <ArrowLeft className="h-4 w-4" /> {p.collection === "hats" ? "Back to Hats" : p.collection === "extras" ? "Back to Extras" : p.collection === "new-orleans" ? "Back to New Orleans Inspired" : "Back to Louisiana Graphic Tees"}
+        <Link to={p.collection === "hats" ? "/hats" : p.collection === "extras" ? "/extras" : p.collection === "tha-trenches" ? "/tha-trenches-collection" : "/"} hash={p.collection === "new-orleans" ? "new-orleans" : p.collection ? undefined : "shop"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+          <ArrowLeft className="h-4 w-4" /> {p.collection === "hats" ? "Back to Hats" : p.collection === "extras" ? "Back to Extras" : p.collection === "tha-trenches" ? "Back to Tha Trenches" : p.collection === "new-orleans" ? "Back to New Orleans Inspired" : "Back to Louisiana Graphic Tees"}
         </Link>
       </div>
 

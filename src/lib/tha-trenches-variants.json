@@ -1,0 +1,1022 @@
+[
+  {
+    "title": "Tha Trenches 985 Long Sleeve",
+    "areaCode": "985",
+    "style": "Long Sleeve",
+    "productId": "10947765010726",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951600652582",
+        "price": 40
+      },
+      {
+        "label": "Black / M",
+        "id": "54951600685350",
+        "price": 40
+      },
+      {
+        "label": "Black / L",
+        "id": "54951600718118",
+        "price": 40
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951600750886",
+        "price": 40
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951600783654",
+        "price": 44
+      },
+      {
+        "label": "White / S",
+        "id": "54951600816422",
+        "price": 40
+      },
+      {
+        "label": "White / M",
+        "id": "54951600849190",
+        "price": 40
+      },
+      {
+        "label": "White / L",
+        "id": "54951600881958",
+        "price": 40
+      },
+      {
+        "label": "White / XL",
+        "id": "54951600914726",
+        "price": 40
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951600947494",
+        "price": 44
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 504 Long Sleeve",
+    "areaCode": "504",
+    "style": "Long Sleeve",
+    "productId": "10947764158758",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951596458278",
+        "price": 40
+      },
+      {
+        "label": "Black / M",
+        "id": "54951596491046",
+        "price": 40
+      },
+      {
+        "label": "Black / L",
+        "id": "54951596523814",
+        "price": 40
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951596556582",
+        "price": 40
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951596589350",
+        "price": 44
+      },
+      {
+        "label": "White / S",
+        "id": "54951596622118",
+        "price": 40
+      },
+      {
+        "label": "White / M",
+        "id": "54951596654886",
+        "price": 40
+      },
+      {
+        "label": "White / L",
+        "id": "54951596687654",
+        "price": 40
+      },
+      {
+        "label": "White / XL",
+        "id": "54951596720422",
+        "price": 40
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951596753190",
+        "price": 44
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 337 Long Sleeve",
+    "areaCode": "337",
+    "style": "Long Sleeve",
+    "productId": "10947763339558",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951591805222",
+        "price": 40
+      },
+      {
+        "label": "Black / M",
+        "id": "54951591837990",
+        "price": 40
+      },
+      {
+        "label": "Black / L",
+        "id": "54951591870758",
+        "price": 40
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951591903526",
+        "price": 40
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951591936294",
+        "price": 44
+      },
+      {
+        "label": "White / S",
+        "id": "54951591969062",
+        "price": 40
+      },
+      {
+        "label": "White / M",
+        "id": "54951592001830",
+        "price": 40
+      },
+      {
+        "label": "White / L",
+        "id": "54951592034598",
+        "price": 40
+      },
+      {
+        "label": "White / XL",
+        "id": "54951592067366",
+        "price": 40
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951592100134",
+        "price": 44
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 318 Long Sleeve",
+    "areaCode": "318",
+    "style": "Long Sleeve",
+    "productId": "10947762815270",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951589347622",
+        "price": 40
+      },
+      {
+        "label": "Black / M",
+        "id": "54951589380390",
+        "price": 40
+      },
+      {
+        "label": "Black / L",
+        "id": "54951589413158",
+        "price": 40
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951589445926",
+        "price": 40
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951589478694",
+        "price": 44
+      },
+      {
+        "label": "White / S",
+        "id": "54951589511462",
+        "price": 40
+      },
+      {
+        "label": "White / M",
+        "id": "54951589544230",
+        "price": 40
+      },
+      {
+        "label": "White / L",
+        "id": "54951589576998",
+        "price": 40
+      },
+      {
+        "label": "White / XL",
+        "id": "54951589609766",
+        "price": 40
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951589642534",
+        "price": 44
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 225 Tee",
+    "areaCode": "225",
+    "style": "Tee",
+    "productId": "10947687481638",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54950770508070",
+        "price": 29
+      },
+      {
+        "label": "Black / M",
+        "id": "54950770540838",
+        "price": 29
+      },
+      {
+        "label": "Black / L",
+        "id": "54950770573606",
+        "price": 29
+      },
+      {
+        "label": "Black / XL",
+        "id": "54950770606374",
+        "price": 29
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54950770639142",
+        "price": 30
+      },
+      {
+        "label": "Black / 3XL",
+        "id": "54950770671910",
+        "price": 32
+      },
+      {
+        "label": "Black / 4XL",
+        "id": "54950770704678",
+        "price": 36
+      },
+      {
+        "label": "Black / 5XL",
+        "id": "54950770737446",
+        "price": 36
+      },
+      {
+        "label": "White / S",
+        "id": "54950770770214",
+        "price": 29
+      },
+      {
+        "label": "White / M",
+        "id": "54950770802982",
+        "price": 29
+      },
+      {
+        "label": "White / L",
+        "id": "54950770835750",
+        "price": 29
+      },
+      {
+        "label": "White / XL",
+        "id": "54950770868518",
+        "price": 29
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54950770901286",
+        "price": 30
+      },
+      {
+        "label": "White / 3XL",
+        "id": "54950770934054",
+        "price": 32
+      },
+      {
+        "label": "White / 4XL",
+        "id": "54950770966822",
+        "price": 36
+      },
+      {
+        "label": "White / 5XL",
+        "id": "54950770999590",
+        "price": 36
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 985 Tee",
+    "areaCode": "985",
+    "style": "Tee",
+    "productId": "10947795681574",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951852343590",
+        "price": 29
+      },
+      {
+        "label": "Black / M",
+        "id": "54951852376358",
+        "price": 29
+      },
+      {
+        "label": "Black / L",
+        "id": "54951852409126",
+        "price": 29
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951852441894",
+        "price": 29
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951852474662",
+        "price": 30
+      },
+      {
+        "label": "Black / 3XL",
+        "id": "54951852507430",
+        "price": 32
+      },
+      {
+        "label": "Black / 4XL",
+        "id": "54951852540198",
+        "price": 36
+      },
+      {
+        "label": "Black / 5XL",
+        "id": "54951852572966",
+        "price": 36
+      },
+      {
+        "label": "White / S",
+        "id": "54951852605734",
+        "price": 29
+      },
+      {
+        "label": "White / M",
+        "id": "54951852638502",
+        "price": 29
+      },
+      {
+        "label": "White / L",
+        "id": "54951852671270",
+        "price": 29
+      },
+      {
+        "label": "White / XL",
+        "id": "54951852704038",
+        "price": 29
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951852736806",
+        "price": 30
+      },
+      {
+        "label": "White / 3XL",
+        "id": "54951852769574",
+        "price": 32
+      },
+      {
+        "label": "White / 4XL",
+        "id": "54951852802342",
+        "price": 36
+      },
+      {
+        "label": "White / 5XL",
+        "id": "54951852835110",
+        "price": 36
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 337 Tee",
+    "areaCode": "337",
+    "style": "Tee",
+    "productId": "10947795288358",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951850246438",
+        "price": 29
+      },
+      {
+        "label": "Black / M",
+        "id": "54951850279206",
+        "price": 29
+      },
+      {
+        "label": "Black / L",
+        "id": "54951850311974",
+        "price": 29
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951850344742",
+        "price": 29
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951850377510",
+        "price": 30
+      },
+      {
+        "label": "Black / 3XL",
+        "id": "54951850410278",
+        "price": 32
+      },
+      {
+        "label": "Black / 4XL",
+        "id": "54951850443046",
+        "price": 36
+      },
+      {
+        "label": "Black / 5XL",
+        "id": "54951850475814",
+        "price": 36
+      },
+      {
+        "label": "White / S",
+        "id": "54951850508582",
+        "price": 29
+      },
+      {
+        "label": "White / M",
+        "id": "54951850541350",
+        "price": 29
+      },
+      {
+        "label": "White / L",
+        "id": "54951850574118",
+        "price": 29
+      },
+      {
+        "label": "White / XL",
+        "id": "54951850606886",
+        "price": 29
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951850639654",
+        "price": 30
+      },
+      {
+        "label": "White / 3XL",
+        "id": "54951850672422",
+        "price": 32
+      },
+      {
+        "label": "White / 4XL",
+        "id": "54951850705190",
+        "price": 36
+      },
+      {
+        "label": "White / 5XL",
+        "id": "54951850737958",
+        "price": 36
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 504 Tee",
+    "areaCode": "504",
+    "style": "Tee",
+    "productId": "10947794796838",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951847854374",
+        "price": 29
+      },
+      {
+        "label": "Black / M",
+        "id": "54951847887142",
+        "price": 29
+      },
+      {
+        "label": "Black / L",
+        "id": "54951847919910",
+        "price": 29
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951847952678",
+        "price": 29
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951847985446",
+        "price": 30
+      },
+      {
+        "label": "Black / 3XL",
+        "id": "54951848018214",
+        "price": 32
+      },
+      {
+        "label": "Black / 4XL",
+        "id": "54951848050982",
+        "price": 36
+      },
+      {
+        "label": "Black / 5XL",
+        "id": "54951848083750",
+        "price": 36
+      },
+      {
+        "label": "White / S",
+        "id": "54951848116518",
+        "price": 29
+      },
+      {
+        "label": "White / M",
+        "id": "54951848149286",
+        "price": 29
+      },
+      {
+        "label": "White / L",
+        "id": "54951848182054",
+        "price": 29
+      },
+      {
+        "label": "White / XL",
+        "id": "54951848214822",
+        "price": 29
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951848247590",
+        "price": 30
+      },
+      {
+        "label": "White / 3XL",
+        "id": "54951848280358",
+        "price": 32
+      },
+      {
+        "label": "White / 4XL",
+        "id": "54951848313126",
+        "price": 36
+      },
+      {
+        "label": "White / 5XL",
+        "id": "54951848345894",
+        "price": 36
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 504 Hoodie",
+    "areaCode": "504",
+    "style": "Hoodie",
+    "productId": "10947768189222",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951616053542",
+        "price": 54
+      },
+      {
+        "label": "Black / M",
+        "id": "54951616086310",
+        "price": 54
+      },
+      {
+        "label": "Black / L",
+        "id": "54951616119078",
+        "price": 54
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951616151846",
+        "price": 54
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951616184614",
+        "price": 58
+      },
+      {
+        "label": "White / S",
+        "id": "54951616217382",
+        "price": 54
+      },
+      {
+        "label": "White / M",
+        "id": "54951616250150",
+        "price": 54
+      },
+      {
+        "label": "White / L",
+        "id": "54951616282918",
+        "price": 54
+      },
+      {
+        "label": "White / XL",
+        "id": "54951616315686",
+        "price": 54
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951616348454",
+        "price": 58
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 225 Hoodie",
+    "areaCode": "225",
+    "style": "Hoodie",
+    "productId": "10947767730470",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951614546214",
+        "price": 54
+      },
+      {
+        "label": "Black / M",
+        "id": "54951614578982",
+        "price": 54
+      },
+      {
+        "label": "Black / L",
+        "id": "54951614611750",
+        "price": 54
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951614644518",
+        "price": 54
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951614677286",
+        "price": 58
+      },
+      {
+        "label": "White / S",
+        "id": "54951614710054",
+        "price": 54
+      },
+      {
+        "label": "White / M",
+        "id": "54951614742822",
+        "price": 54
+      },
+      {
+        "label": "White / L",
+        "id": "54951614775590",
+        "price": 54
+      },
+      {
+        "label": "White / XL",
+        "id": "54951614808358",
+        "price": 54
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951614841126",
+        "price": 58
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 337 Hoodie",
+    "areaCode": "337",
+    "style": "Hoodie",
+    "productId": "10947767370022",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951613858086",
+        "price": 54
+      },
+      {
+        "label": "Black / M",
+        "id": "54951613890854",
+        "price": 54
+      },
+      {
+        "label": "Black / L",
+        "id": "54951613923622",
+        "price": 54
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951613956390",
+        "price": 54
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951613989158",
+        "price": 58
+      },
+      {
+        "label": "White / S",
+        "id": "54951614021926",
+        "price": 54
+      },
+      {
+        "label": "White / M",
+        "id": "54951614054694",
+        "price": 54
+      },
+      {
+        "label": "White / L",
+        "id": "54951614087462",
+        "price": 54
+      },
+      {
+        "label": "White / XL",
+        "id": "54951614120230",
+        "price": 54
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951614152998",
+        "price": 58
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 985 Hoodie",
+    "areaCode": "985",
+    "style": "Hoodie",
+    "productId": "10947766944038",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951611728166",
+        "price": 54
+      },
+      {
+        "label": "Black / M",
+        "id": "54951611760934",
+        "price": 54
+      },
+      {
+        "label": "Black / L",
+        "id": "54951611793702",
+        "price": 54
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951611826470",
+        "price": 54
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951611859238",
+        "price": 58
+      },
+      {
+        "label": "White / S",
+        "id": "54951611892006",
+        "price": 54
+      },
+      {
+        "label": "White / M",
+        "id": "54951611924774",
+        "price": 54
+      },
+      {
+        "label": "White / L",
+        "id": "54951611957542",
+        "price": 54
+      },
+      {
+        "label": "White / XL",
+        "id": "54951611990310",
+        "price": 54
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951612023078",
+        "price": 58
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 318 Hoodie",
+    "areaCode": "318",
+    "style": "Hoodie",
+    "productId": "10947766485286",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951610417446",
+        "price": 54
+      },
+      {
+        "label": "Black / M",
+        "id": "54951610450214",
+        "price": 54
+      },
+      {
+        "label": "Black / L",
+        "id": "54951610482982",
+        "price": 54
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951610515750",
+        "price": 54
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951610548518",
+        "price": 58
+      },
+      {
+        "label": "White / S",
+        "id": "54951610581286",
+        "price": 54
+      },
+      {
+        "label": "White / M",
+        "id": "54951610614054",
+        "price": 54
+      },
+      {
+        "label": "White / L",
+        "id": "54951610646822",
+        "price": 54
+      },
+      {
+        "label": "White / XL",
+        "id": "54951610679590",
+        "price": 54
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951610712358",
+        "price": 58
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 318 Tee",
+    "areaCode": "318",
+    "style": "Tee",
+    "productId": "10947766026534",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951607075110",
+        "price": 29
+      },
+      {
+        "label": "Black / M",
+        "id": "54951607107878",
+        "price": 29
+      },
+      {
+        "label": "Black / L",
+        "id": "54951607140646",
+        "price": 29
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951607173414",
+        "price": 29
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951607206182",
+        "price": 30
+      },
+      {
+        "label": "Black / 3XL",
+        "id": "54951607238950",
+        "price": 32
+      },
+      {
+        "label": "Black / 4XL",
+        "id": "54951607271718",
+        "price": 36
+      },
+      {
+        "label": "Black / 5XL",
+        "id": "54951607304486",
+        "price": 36
+      },
+      {
+        "label": "White / S",
+        "id": "54951607337254",
+        "price": 29
+      },
+      {
+        "label": "White / M",
+        "id": "54951607370022",
+        "price": 29
+      },
+      {
+        "label": "White / L",
+        "id": "54951607402790",
+        "price": 29
+      },
+      {
+        "label": "White / XL",
+        "id": "54951607435558",
+        "price": 29
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951607468326",
+        "price": 30
+      },
+      {
+        "label": "White / 3XL",
+        "id": "54951607501094",
+        "price": 32
+      },
+      {
+        "label": "White / 4XL",
+        "id": "54951607533862",
+        "price": 36
+      },
+      {
+        "label": "White / 5XL",
+        "id": "54951607566630",
+        "price": 36
+      }
+    ]
+  },
+  {
+    "title": "Tha Trenches 225 Long Sleeve",
+    "areaCode": "225",
+    "style": "Long Sleeve",
+    "productId": "10947765567782",
+    "variants": [
+      {
+        "label": "Black / S",
+        "id": "54951604617510",
+        "price": 40
+      },
+      {
+        "label": "Black / M",
+        "id": "54951604650278",
+        "price": 40
+      },
+      {
+        "label": "Black / L",
+        "id": "54951604683046",
+        "price": 40
+      },
+      {
+        "label": "Black / XL",
+        "id": "54951604715814",
+        "price": 40
+      },
+      {
+        "label": "Black / 2XL",
+        "id": "54951604748582",
+        "price": 44
+      },
+      {
+        "label": "White / S",
+        "id": "54951604781350",
+        "price": 40
+      },
+      {
+        "label": "White / M",
+        "id": "54951604814118",
+        "price": 40
+      },
+      {
+        "label": "White / L",
+        "id": "54951604846886",
+        "price": 40
+      },
+      {
+        "label": "White / XL",
+        "id": "54951604879654",
+        "price": 40
+      },
+      {
+        "label": "White / 2XL",
+        "id": "54951604912422",
+        "price": 44
+      }
+    ]
+  }
+]

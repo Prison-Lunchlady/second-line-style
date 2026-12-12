@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VideoSitemapDotxmlRouteImport } from './routes/video-sitemap[.]xml'
+import { Route as ThaTrenchesCollectionRouteImport } from './routes/tha-trenches-collection'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SitemapIndexDotxmlRouteImport } from './routes/sitemap-index[.]xml'
 import { Route as ShreveportRouteImport } from './routes/shreveport'
@@ -40,6 +41,11 @@ import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 const VideoSitemapDotxmlRoute = VideoSitemapDotxmlRouteImport.update({
   id: '/video-sitemap.xml',
   path: '/video-sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThaTrenchesCollectionRoute = ThaTrenchesCollectionRouteImport.update({
+  id: '/tha-trenches-collection',
+  path: '/tha-trenches-collection',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -197,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/shreveport': typeof ShreveportRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tha-trenches-collection': typeof ThaTrenchesCollectionRoute
   '/video-sitemap.xml': typeof VideoSitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/play/tha-trenches': typeof PlayThaTrenchesRoute
@@ -226,6 +233,7 @@ export interface FileRoutesByTo {
   '/shreveport': typeof ShreveportRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tha-trenches-collection': typeof ThaTrenchesCollectionRoute
   '/video-sitemap.xml': typeof VideoSitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/play/tha-trenches': typeof PlayThaTrenchesRoute
@@ -256,6 +264,7 @@ export interface FileRoutesById {
   '/shreveport': typeof ShreveportRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tha-trenches-collection': typeof ThaTrenchesCollectionRoute
   '/video-sitemap.xml': typeof VideoSitemapDotxmlRoute
   '/blog_/$slug': typeof BlogSlugRoute
   '/play/tha-trenches': typeof PlayThaTrenchesRoute
@@ -287,6 +296,7 @@ export interface FileRouteTypes {
     | '/shreveport'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
+    | '/tha-trenches-collection'
     | '/video-sitemap.xml'
     | '/blog/$slug'
     | '/play/tha-trenches'
@@ -316,6 +326,7 @@ export interface FileRouteTypes {
     | '/shreveport'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
+    | '/tha-trenches-collection'
     | '/video-sitemap.xml'
     | '/blog/$slug'
     | '/play/tha-trenches'
@@ -345,6 +356,7 @@ export interface FileRouteTypes {
     | '/shreveport'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
+    | '/tha-trenches-collection'
     | '/video-sitemap.xml'
     | '/blog_/$slug'
     | '/play/tha-trenches'
@@ -375,6 +387,7 @@ export interface RootRouteChildren {
   ShreveportRoute: typeof ShreveportRoute
   SitemapIndexDotxmlRoute: typeof SitemapIndexDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ThaTrenchesCollectionRoute: typeof ThaTrenchesCollectionRoute
   VideoSitemapDotxmlRoute: typeof VideoSitemapDotxmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
   PlayThaTrenchesRoute: typeof PlayThaTrenchesRoute
@@ -390,6 +403,13 @@ declare module '@tanstack/react-router' {
       path: '/video-sitemap.xml'
       fullPath: '/video-sitemap.xml'
       preLoaderRoute: typeof VideoSitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tha-trenches-collection': {
+      id: '/tha-trenches-collection'
+      path: '/tha-trenches-collection'
+      fullPath: '/tha-trenches-collection'
+      preLoaderRoute: typeof ThaTrenchesCollectionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -599,6 +619,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShreveportRoute: ShreveportRoute,
   SitemapIndexDotxmlRoute: SitemapIndexDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ThaTrenchesCollectionRoute: ThaTrenchesCollectionRoute,
   VideoSitemapDotxmlRoute: VideoSitemapDotxmlRoute,
   BlogSlugRoute: BlogSlugRoute,
   PlayThaTrenchesRoute: PlayThaTrenchesRoute,

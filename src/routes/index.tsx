@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CartDrawer } from "@/components/CartDrawer";
 import { ShippingOffer } from "@/components/ShippingOffer";
+import { thaTrenchesImage } from "@/lib/tha-trenches-assets";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -67,13 +68,32 @@ function Index() {
           <div className="mt-3 h-0.5 w-24 mx-auto bg-secondary" />
         </div>
 
-        <section aria-labelledby="tha-trenches-feature" className="mb-20 rounded-sm border border-primary/40 bg-card px-6 py-10 text-center sm:px-10">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">225 · 504 · 337 · 985 · 318</p>
-          <h3 id="tha-trenches-feature" className="mt-4 text-2xl sm:text-4xl font-black uppercase tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Tha Trenches <span className="text-primary">Area Code Collection</span></h3>
-          <p className="mt-4 text-lg text-muted-foreground">Three digits. Whole different story.</p>
-          <p className="mt-2 text-sm text-muted-foreground">Fifteen tees, long sleeves and hoodies for the real Louisiana. Not the tourist version.</p>
-          <Link to="/tha-trenches-collection" className="mt-7 inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-bold uppercase tracking-widest text-primary-foreground transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            Shop Tha Trenches <ArrowRight className="h-4 w-4" />
+        <section aria-labelledby="tha-trenches-feature" className="mb-20">
+          <Link to="/tha-trenches-collection" aria-labelledby="tha-trenches-feature tha-trenches-cta" className="block overflow-hidden rounded-sm border border-secondary bg-card text-foreground hover:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+            <div aria-hidden="true" className="h-1.5 bg-linear-to-r from-secondary via-chart-5 to-primary" />
+            <div className="grid items-center gap-5 p-3 sm:gap-8 sm:p-6 lg:grid-cols-[1.2fr_1fr] lg:p-8" style={{ background: "radial-gradient(ellipse at top left, color-mix(in oklch, var(--secondary) 25%, transparent), transparent 65%)" }}>
+              <div className="grid min-w-0 grid-cols-3 gap-1.5 sm:gap-3">
+                {[
+                  { filename: "tha-trenches-225-tee-black-front.webp", alt: "Tha Trenches 225 black tee, front artwork" },
+                  { filename: "tha-trenches-504-long-sleeve-white-front.webp", alt: "Tha Trenches 504 white long sleeve, front artwork" },
+                  { filename: "tha-trenches-318-hoodie-black-front.webp", alt: "Tha Trenches 318 black hoodie, front artwork" },
+                ].map((mockup) => (
+                  <img key={mockup.filename} src={thaTrenchesImage(mockup.filename)} alt={mockup.alt} loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-sm bg-muted object-contain" />
+                ))}
+              </div>
+              <div className="min-w-0 px-1 pb-3 text-center sm:px-0 sm:pb-0 lg:text-left">
+                <p className="text-xs font-bold tracking-[0.15em] text-primary sm:text-sm">225 · 504 · 337 · 985 · 318</p>
+                <h3 id="tha-trenches-feature" className="mt-3 font-black uppercase leading-tight tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
+                  <span className="block text-4xl sm:text-5xl">Tha Trenches</span>
+                  <span className="mt-1 block text-xl text-primary sm:text-2xl">Area Code Collection</span>
+                </h3>
+                <p className="mt-3 text-base text-foreground">Three digits. Whole different story.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Tees, long sleeves and hoodies. Black and white.</p>
+                <span id="tha-trenches-cta" className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-sm bg-primary px-5 py-3 text-sm font-bold uppercase tracking-widest text-primary-foreground sm:w-auto">
+                  Shop Tha Trenches <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
+                </span>
+              </div>
+            </div>
           </Link>
         </section>
 

@@ -3,6 +3,8 @@ import { Link } from "@tanstack/react-router";
 import slMonogramWhite from "@/assets/SL_logo_white.png";
 import { Button } from "@/components/ui/button";
 import { useAnalyticsConsent } from "@/components/AnalyticsConsent";
+import { getAnalytics } from "@/lib/ga4";
+import { NEWSLETTER_URL } from "@/lib/marketing-links";
 
 export function SiteFooter() {
   const { reopen } = useAnalyticsConsent();
@@ -24,7 +26,8 @@ export function SiteFooter() {
           <p className="text-xs text-muted-foreground">New drops, restocks and exclusive offers.</p>
           <Button asChild size="sm" className="mt-1">
             <a
-              href="https://second-line-clothing.myshopify.com/pages/join-the-second-line#contact_form"
+              href={NEWSLETTER_URL}
+              onClick={() => getAnalytics()?.trackEngagement("newsletter_signup_click", "site_footer")}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Join the email list (opens in a new tab)"

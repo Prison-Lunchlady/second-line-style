@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import slLogo from "@/assets/SL_logo_white.png";
+import { getAnalytics } from "@/lib/ga4";
+import { NEWSLETTER_URL } from "@/lib/marketing-links";
+import { useAnalyticsConsent } from "@/components/AnalyticsConsent";
 
 
 
@@ -34,6 +37,7 @@ function gameAddress() {
 
 function Trenches() {
   const game = gameAddress();
+  const { reopen } = useAnalyticsConsent();
   return <div className="min-h-screen bg-background text-foreground">
     <header className="border-b border-white/10 bg-background">
       <nav aria-label="Game navigation" className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
@@ -41,7 +45,7 @@ function Trenches() {
         <div className="flex items-center gap-5 text-sm font-semibold">
           <a href="/play/tha-trenches" aria-current="page" className="text-primary border-b-2 border-primary py-2">Play</a>
           <a href="#music-invitation" className="text-muted-foreground hover:text-primary">Music</a>
-          <a href="/#shop" className="text-muted-foreground hover:text-primary">Clothing</a>
+          <a href="/tha-trenches-collection" onClick={() => getAnalytics()?.trackEngagement("game_collection_click", "game_nav")} className="text-muted-foreground hover:text-primary">Clothing</a>
         </div>
       </nav>
     </header>
@@ -55,10 +59,14 @@ function Trenches() {
             <p className="text-primary uppercase tracking-[0.18em] text-xs font-bold">Free browser game · Beta</p>
             <h1 id="game-title" className="text-4xl sm:text-6xl font-black leading-none mt-3">THA TRENCHES: BR<span className="text-lg align-top">™</span></h1>
             <p className="mt-4 text-lg max-w-md">Your city. Your moves. Your empire.<br />Jump into the streets of Baton Rouge.</p>
-            <a href={game} className="flex w-full sm:w-fit mt-5 min-h-14 items-center justify-center gap-3 bg-primary text-primary-foreground px-8 py-4 text-lg font-extrabold rounded-sm hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><span aria-hidden="true">▶</span> Play now!</a>
+            <a href={game} onClick={() => getAnalytics()?.trackEngagement("game_launch_click", "game_hero")} className="flex w-full sm:w-fit mt-5 min-h-14 items-center justify-center gap-3 bg-primary text-primary-foreground px-8 py-4 text-lg font-extrabold rounded-sm hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><span aria-hidden="true">▶</span> Play now!</a>
             <p className="mt-2 text-sm text-primary">Jump off tha porch.</p>
             <p className="mt-4 text-sm text-muted-foreground">Phone or PC · Wi-Fi recommended<br />On your phone, turn sideways to play.</p>
             <p className="mt-3 text-xs text-muted-foreground">Mature themes: fictional violence, drug dealing, and crime.</p>
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
+              <a href="/tha-trenches-collection" onClick={() => getAnalytics()?.trackEngagement("game_collection_click", "game_hero")} className="text-primary underline underline-offset-4">Shop the area code collection</a>
+              <a href={NEWSLETTER_URL} onClick={() => getAnalytics()?.trackEngagement("newsletter_signup_click", "game_hero")} className="text-primary underline underline-offset-4">Join the Second Line email list</a>
+            </div>
           </div>
         </div>
       </section>
@@ -95,7 +103,12 @@ function Trenches() {
     </main>
     <footer className="border-t border-white/10 px-5 py-7 text-center text-sm text-muted-foreground">
       <p>Tha Trenches: BR™ · By Haigler Digital</p><p className="mt-2">Second Line Clothing · Baton Rouge, Louisiana</p>
-      <a href="/#shop" className="inline-flex min-h-12 items-center text-primary underline">Explore Second Line Clothing</a>
+      <div className="flex flex-wrap justify-center gap-x-5">
+        <a href="/#shop" className="inline-flex min-h-12 items-center text-primary underline">Explore Second Line Clothing</a>
+        <a href="/tha-trenches-collection" onClick={() => getAnalytics()?.trackEngagement("game_collection_click", "game_footer")} className="inline-flex min-h-12 items-center text-primary underline">Shop Tha Trenches</a>
+        <a href={NEWSLETTER_URL} onClick={() => getAnalytics()?.trackEngagement("newsletter_signup_click", "game_footer")} className="inline-flex min-h-12 items-center text-primary underline">Join the email list</a>
+        <button type="button" onClick={reopen} className="min-h-11 text-muted-foreground underline">Analytics preferences</button>
+      </div>
     </footer>
   </div>;
 }

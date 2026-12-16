@@ -119,3 +119,35 @@ describe("actual ecommerce variants and preserved checkout", () => {
     assert.equal(url, "https://second-line-clothing.myshopify.com/cart/54354186043686:2,54354187157798:3?utm_source=instagram&utm_campaign=Christmas+%26+More");
   });
 });
+
+describe("consented marketing navigation", () => {
+  test("records only approved clicks with safe page path and fixed placement; no signup, purchase or play-start claims", () => {
+    const s = setup();
+    s.analytics.trackEngagement("newsletter_signup_click", "home_hero");
+    assert.equal(s.commands.length, 0);
+    s.analytics.setConsent("accepted");
+    s.analytics.trackEngagement("game_portal_click", "home_hero");
+    s.navigate("https://second-line-clothing.com/play/tha-trenches?email=private@example.com");
+    s.analytics.trackEngagement("game_launch_click", "game_hero");
+    s.analytics.trackEngagement("game_collection_click", "game_nav");
+    s.analytics.trackEngagement("newsletter_signup_click", "game_footer");
+    const events = s.commands.filter(c => c[0] === "event");
+    assert.deepEqual(events.map(c => c[1]), ["game_portal_click", "game_launch_click", "game_collection_click", "newsletter_signup_click"]);
+    assert.deepEqual(events[1]?.[2], { placement: "game_hero", page_location: "https://second-line-clothing.com/play/tha-trenches", page_referrer: "", send_to: GA4_ID, transport_type: "beacon" });
+    assert.ok(!JSON.stringify(events).includes("private@example.com"));
+    s.analytics.setConsent("declined");
+    s.analytics.trackEngagement("newsletter_signup_click", "site_footer");
+    assert.equal(s.commands.filter(c => c[0] === "event").length, 4);
+  });
+  test("rejects preview hosts and unknown event or placement at runtime", () => {
+    const preview = setup("id-preview.lovable.app");
+    preview.analytics.setConsent("accepted");
+    preview.analytics.trackEngagement("game_launch_click", "game_hero");
+    assert.equal(preview.commands.length, 0);
+    const s = setup();
+    s.analytics.setConsent("accepted");
+    s.analytics.trackEngagement("purchase" as never, "game_hero");
+    s.analytics.trackEngagement("newsletter_signup_click", "email@example.com" as never);
+    assert.equal(s.commands.filter(c => c[0] === "event").length, 0);
+  });
+});

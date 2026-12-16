@@ -5,6 +5,10 @@ export const CHECKOUT_DOMAINS = ["second-line-clothing.myshopify.com", "xrxem1-q
 export type AnalyticsPreference = "accepted" | "declined" | null;
 export type EcommerceLine = { id: string; name: string; variant: string; price: number; qty: number };
 type EventName = "view_item" | "add_to_cart" | "checkout_click";
+export type EngagementEvent = "game_portal_click" | "game_launch_click" | "game_collection_click" | "newsletter_signup_click";
+export type EngagementPlacement = "home_hero" | "game_hero" | "game_footer" | "game_nav" | "site_footer";
+const engagementEvents = new Set<EngagementEvent>(["game_portal_click", "game_launch_click", "game_collection_click", "newsletter_signup_click"]);
+const engagementPlacements = new Set<EngagementPlacement>(["home_hero", "game_hero", "game_footer", "game_nav", "site_footer"]);
 type Environment = {
   hostname: string;
   location: () => string;
@@ -68,6 +72,13 @@ export function createAnalytics(env: Environment) {
           env.load(() => { failed = true; env.disable(true); env.clearPending(); });
         }
       } catch { failed = true; env.disable(true); env.clearPending(); }
+    },
+    trackEngagement(name: EngagementEvent, placement: EngagementPlacement) {
+      if (!accepted || failed || !isAnalyticsDomain(env.hostname) || !engagementEvents.has(name) || !engagementPlacements.has(placement)) return;
+      try {
+        env.command("set", safePage());
+        env.command("event", name, { placement, ...safePage(), send_to: GA4_ID, transport_type: "beacon" });
+      } catch { /* Analytics must never interrupt navigation. */ }
     },
     track(name: EventName, lines: EcommerceLine[]) {
       if (!accepted || failed || !isAnalyticsDomain(env.hostname)) return;

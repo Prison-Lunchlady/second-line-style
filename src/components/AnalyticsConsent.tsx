@@ -45,7 +45,7 @@ export function AnalyticsConsentProvider({ children }: { children: ReactNode }) 
       {visible && (
         <aside aria-label="Analytics preferences" className="fixed bottom-3 inset-x-3 z-[60] mx-auto max-w-lg border border-border rounded-sm bg-background p-4 shadow-lg">
           <h2 className="text-sm font-bold text-foreground">Analytics preferences</h2>
-          <p className="mt-2 text-sm text-muted-foreground">With your permission, Google Analytics uses cookies to measure product views, cart additions and checkout clicks. No ad personalization or personal contact details are shared. You can decline or revoke at any time using Analytics preferences in the footer.</p>
+          <p className="mt-2 text-sm text-muted-foreground">With your permission, Google Analytics uses cookies to measure product views, cart additions, checkout clicks, and clicks to the game, clothing collection or email signup. No ad personalization or personal contact details are shared. You can decline or revoke at any time using Analytics preferences in the footer.</p>
           <p className="mt-2 text-xs text-muted-foreground" role="status">{preference === "accepted" ? "Analytics is currently enabled." : "Analytics is currently off."}</p>
           <div className="mt-3 grid grid-cols-2 gap-3">
             <Button variant="outline" className="min-h-11" onClick={() => choose("accepted")}>Allow analytics</Button>

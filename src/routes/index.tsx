@@ -9,6 +9,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { CartDrawer } from "@/components/CartDrawer";
 import { ShippingOffer } from "@/components/ShippingOffer";
 import { thaTrenchesImage } from "@/lib/tha-trenches-assets";
+import { getAnalytics } from "@/lib/ga4";
+import { NEWSLETTER_URL } from "@/lib/marketing-links";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -46,12 +48,16 @@ function Index() {
         <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(circle at 20% 30%, oklch(0.5 0.2 300 / 0.5), transparent 50%), radial-gradient(circle at 80% 70%, oklch(0.82 0.14 85 / 0.35), transparent 55%)" }} />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
           <div>
-            <p className="text-primary text-xs font-bold uppercase tracking-[0.2em] mb-4">Baton Rouge roots. Louisiana stories.</p>
+            <p className="text-primary text-xs font-bold uppercase tracking-[0.2em] mb-4">For the real Louisiana. Not the tourist version.</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase leading-[1.05]">Louisiana Streetwear &amp; Clothing Brand</h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-xl">A Louisiana clothing line rooted in Baton Rouge. Original graphic tees inspired by the neighborhoods, local humor, and stories we grew up with.</p>
             <div className="flex flex-wrap gap-4 mt-7 items-center">
               <a href="#shop" className="px-6 py-3 bg-primary text-primary-foreground font-bold uppercase rounded-sm hover:brightness-110">Shop the collection</a>
-              <Link to="/our-story" className="text-primary font-semibold underline underline-offset-4">Watch our story</Link>
+              <Link to="/play/tha-trenches" onClick={() => getAnalytics()?.trackEngagement("game_portal_click", "home_hero")} className="inline-flex min-h-12 items-center justify-center border border-primary px-6 py-3 text-primary font-bold uppercase rounded-sm hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Play Tha Trenches: BR™</Link>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+              <a href={NEWSLETTER_URL} onClick={() => getAnalytics()?.trackEngagement("newsletter_signup_click", "home_hero")} className="text-primary font-semibold underline underline-offset-4">Join the Second Line email list</a>
+              <Link to="/our-story" className="text-muted-foreground font-semibold underline underline-offset-4">Watch our story</Link>
             </div>
           </div>
           <figure className="relative">

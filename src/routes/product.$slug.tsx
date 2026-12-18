@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { productDescription, productImages } from "@/lib/seo";
@@ -21,6 +21,9 @@ const ORIGIN = "https://second-line-clothing.com";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }): { product: Product } => {
+    if (params.slug === "lsu-lowlife-tee") {
+      throw redirect({ to: "/product/$slug", params: { slug: "lowlife-purple-and-gold-tee" }, statusCode: 301 });
+    }
     const product = getProductBySlug(params.slug);
     if (!product) throw notFound();
     return { product };

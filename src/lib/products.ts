@@ -125,7 +125,7 @@ export function priceRange(p: { price: number; variants: { price?: number }[] })
 const VARIANT_PRICE_OVERRIDES: Record<string, number> = {
   // NOS Lowlife (16)
   "53904279208230": 29 /* Black / S */, "53904279240998": 29 /* Black / M */, "53904279273766": 29 /* Black / L */, "53904279306534": 29 /* Black / XL */, "53904279339302": 30 /* Black / 2XL */, "53904279372070": 32 /* Black / 3XL */, "53904279404838": 32 /* Black / 4XL */, "53904279437606": 34 /* Black / 5XL */, "53904279470374": 29 /* White / S */, "53904279503142": 29 /* White / M */, "53904279535910": 29 /* White / L */, "53904279568678": 29 /* White / XL */, "53904279601446": 30 /* White / 2XL */, "53904279634214": 32 /* White / 3XL */, "53904279666982": 32 /* White / 4XL */, "53904279699750": 34 /* White / 5XL */,
-  // LSU Lowlife Tee (6)
+  // Lowlife Purple & Gold Tee (6)
   "53610195058982": 29 /* S */, "53610195091750": 29 /* M */, "53610195124518": 29 /* L */, "53610195157286": 29 /* XL */, "53610195190054": 32 /* 2XL */, "53610195222822": 34 /* 3XL */,
   // The Pier Tee (16)
   "53516081103142": 29 /* Black / S */, "53516081135910": 29 /* Black / M */, "53516081168678": 29 /* Black / L */, "53516081201446": 29 /* Black / XL */, "53516081234214": 30 /* Black / 2XL */, "53516081266982": 32 /* Black / 3XL */, "53516081299750": 34 /* Black / 4XL */, "53516081332518": 36 /* Black / 5XL */, "53516081365286": 29 /* Sport Grey / S */, "53516081398054": 29 /* Sport Grey / M */, "53516081430822": 29 /* Sport Grey / L */, "53516081463590": 29 /* Sport Grey / XL */, "53516081496358": 30 /* Sport Grey / 2XL */, "53516081529126": 32 /* Sport Grey / 3XL */, "53516081561894": 34 /* Sport Grey / 4XL */, "53516081594662": 36 /* Sport Grey / 5XL */,
@@ -288,8 +288,8 @@ const RAW: Omit<Product, "slug">[] = [
     ],
   },
   {
-    name: "LSU Lowlife Tee", price: 29, image: lsuLowlifeFront,
-    description: "Some people clean up for game day. Some of us show up exactly how we are.\n\nThe  Lowlife Tee was made for the ones raised on Louisiana heat, Saturday night chaos, loud tailgates, bad decisions, and stories that somehow get better every year. Purple and gold may run through the city, but this one is for the people who never needed permission to belong.\n\nWear it like a warning. Wear it like a badge. Either way, they already know where you're from.",
+    name: "Lowlife Purple & Gold Tee", price: 29, image: lsuLowlifeFront,
+    description: "Some people clean up for game day. Some of us show up exactly how we are.\n\nThe Lowlife Tee was made for the ones raised on Louisiana heat, Saturday night chaos, loud tailgates, bad decisions, and stories that somehow get better every year. Purple and gold may run through the city, but this one is for the people who never needed permission to belong.\n\nWear it like a warning. Wear it like a badge. Either way, they already know where you're from.",
     variants: [
       { label: "S", id: "53610195058982", image: lsuLowlifeFront, back: lsuLowlifeBack },
       { label: "M", id: "53610195091750", image: lsuLowlifeFront, back: lsuLowlifeBack },
@@ -534,6 +534,8 @@ const RELISTED_PRODUCTS: Omit<Product, "slug">[] = [
 const ALL_PRODUCTS: Product[] = [...RAW, ...RELISTED_PRODUCTS, ...THA_TRENCHES_PRODUCTS].map((p) => applyVariantPrices({ ...p, slug: slugify(p.name) }));
 
 export function isProductAvailable(p: Product, now: number = Date.now()): boolean {
+  // Retain the original variant mappings while the tees are off sale.
+  if (p.slug === "barry-seal-flight-school-tee" || p.slug === "barry-seal-flight-school-black-tee") return false;
   return p.availableUntil == null || now < p.availableUntil;
 }
 

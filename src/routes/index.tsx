@@ -61,8 +61,8 @@ function Index() {
             </div>
           </div>
           <figure className="relative">
-            <img src="/media/barry-seal-shirt-outdoors.webp" srcSet="/media/barry-seal-shirt-outdoors-480.webp 480w, /media/barry-seal-shirt-outdoors.webp 960w" sizes="(min-width: 768px) 45vw, 100vw" alt="White Barry Seal Flight School tee worn outdoors, showing the Baton Rouge back graphic" width="960" height="1694" className="w-full h-[400px] sm:h-[500px] object-cover object-[50%_65%] rounded-sm" fetchPriority="high" decoding="async" />
-            <figcaption className="mt-3 text-sm text-muted-foreground">Worn in the wild. <Link to="/product/$slug" params={{slug: "barry-seal-flight-school-tee"}} className="text-primary underline underline-offset-4">Shop the Flight School design</Link></figcaption>
+            <img src="/media/carlotta-community-story.webp" alt="Carlotta St. Block Party tee and a purple Second Line shirt shared by the community" width="960" height="1282" className="w-full h-[400px] sm:h-[500px] object-cover object-[50%_65%] rounded-sm" fetchPriority="high" decoding="async" />
+            <figcaption className="mt-3 text-sm text-muted-foreground">Worn in the wild. <Link to="/product/$slug" params={{slug: "carlotta-st-block-party-tee"}} className="text-primary underline underline-offset-4">Shop the Carlotta St. Block Party tee</Link></figcaption>
           </figure>
         </div>
         <div className="h-1 w-full bg-gradient-to-r from-transparent via-primary to-transparent" />

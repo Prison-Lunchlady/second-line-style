@@ -96,7 +96,7 @@ function LouisianaStreetwear() {
 
         <section className="mt-12 border-t border-border pt-8">
           <h2 className="text-lg font-bold uppercase tracking-wide text-white">Shop Louisiana streetwear</h2>
-          <p className="mt-3 text-muted-foreground">Start with the LSU Lowlife Tee, The Pier Tee, BR Woods Tee, and Raising Hell from our Baton Rouge-inspired collection. Each design has its own product page with available sizes, colors, and pricing.</p>
+          <p className="mt-3 text-muted-foreground">Start with the Lowlife Purple & Gold Tee, The Pier Tee, BR Woods Tee, and Raising Hell from our Baton Rouge-inspired collection. Each design has its own product page with available sizes, colors, and pricing.</p>
           <ul className="mt-3 grid sm:grid-cols-2 gap-3">
             {featured.map((p) => (
               <li key={p.slug}>

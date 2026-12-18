@@ -75,6 +75,7 @@ function Trenches() {
           <p className="text-primary text-xs uppercase tracking-widest">Made for Baton Rouge</p>
           <h2 id="city-heading" className="text-3xl font-bold mt-2">Sherwood is just the beginning.</h2>
           <p className="mt-3 text-muted-foreground max-w-2xl">Explore familiar streets and landmarks, meet the neighborhood, and build your empire. Sherwood is the first playable hood, with more Baton Rouge hoods planned.</p>
+          <p className="mt-4 max-w-2xl border-l-2 border-primary pl-4 text-sm leading-relaxed text-foreground">Tha Trenches: BR is fictional. Real businesses shown as landmarks are not involved in the game and do not sponsor or endorse it. Business owners can email <a className="text-primary underline underline-offset-4" href="mailto:contact@haiglerdigital.com">contact@haiglerdigital.com</a> to request removal. We will remove your listing immediately.</p>
           <div className="mt-6 grid sm:grid-cols-3 gap-5">
             <div className="border-t border-primary/40 pt-4"><h3 className="font-bold text-lg">Explore the city</h3><p className="mt-2 text-sm text-muted-foreground">Recognize the streets. Find your next stop.</p></div>
             <div className="border-t border-primary/40 pt-4"><h3 className="font-bold text-lg">Make your moves</h3><p className="mt-2 text-sm text-muted-foreground">Meet buyers, take jobs, and watch your heat.</p></div>

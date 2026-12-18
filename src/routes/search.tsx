@@ -33,7 +33,7 @@ function SearchPage() {
         <h1 className="text-2xl sm:text-3xl font-bold uppercase tracking-wide">Search</h1>
         <form role="search" className="mt-6 flex gap-2" onSubmit={(e) => { e.preventDefault(); setQ(text.trim()); }}>
           <label htmlFor="catalog-search" className="sr-only">Search products</label>
-          <input id="catalog-search" type="search" value={text} maxLength={80} onChange={(e) => setText(e.target.value)} placeholder="Try hoodie, Barry Seal or 504" className="min-w-0 flex-1 bg-card border border-border rounded-sm px-3 py-2 text-base" />
+          <input id="catalog-search" type="search" value={text} maxLength={80} onChange={(e) => setText(e.target.value)} placeholder="Try hoodie, Lowlife or 504" className="min-w-0 flex-1 bg-card border border-border rounded-sm px-3 py-2 text-base" />
           <button type="submit" className="shrink-0 bg-primary text-primary-foreground font-semibold uppercase tracking-wide px-4 py-2 rounded-sm">Search</button>
         </form>
         <div aria-live="polite" className="mt-8">

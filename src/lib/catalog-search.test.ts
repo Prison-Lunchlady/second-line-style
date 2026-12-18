@@ -30,10 +30,17 @@ describe("catalog search", () => {
 
 describe("related products", () => {
   it("prioritizes same family and never self", () => {
-    const r = relatedProducts(get("barry-seal-flight-school-tee")).map((m) => m.product.slug);
-    assert.equal(r.length, 3);
-    assert.ok(!r.includes("barry-seal-flight-school-tee"));
-    assert.deepEqual(new Set(r), new Set(["barry-seal-flight-school-hoodie", "barry-seal-flight-school-long-sleeve", "barry-seal-flight-school-black-tee"]));
+    const r = relatedProducts(get("barry-seal-flight-school-hoodie")).map((m) => m.product.slug);
+    assert.equal(r[0], "barry-seal-flight-school-long-sleeve");
+    assert.ok(!r.includes("barry-seal-flight-school-hoodie"));
+  });
+  it("keeps hidden tees out of search, recommendations and direct lookup", () => {
+    for (const s of ["barry-seal-flight-school-tee", "barry-seal-flight-school-black-tee"]) {
+      assert.equal(getProductBySlug(s), undefined);
+      assert.ok(!slugs("barry").includes(s));
+      assert.ok(PRODUCTS.every(p => !relatedProducts(p).some(m => m.product.slug === s)));
+    }
+    assert.equal(get("lowlife-purple-and-gold-tee").variants[0].id, "53610195058982");
   });
   it("pairs Home Alone and keeps a fulfilled area", () => {
     assert.deepEqual(relatedProducts(get("home-alone-in-the-boot-tee"), "318")[0], { product: get("home-alone-in-the-boot-hoodie"), area: "318" });

@@ -534,8 +534,8 @@ const RELISTED_PRODUCTS: Omit<Product, "slug">[] = [
 const ALL_PRODUCTS: Product[] = [...RAW, ...RELISTED_PRODUCTS, ...THA_TRENCHES_PRODUCTS].map((p) => applyVariantPrices({ ...p, slug: slugify(p.name) }));
 
 export function isProductAvailable(p: Product, now: number = Date.now()): boolean {
-  // Retain the original variant mappings while the tees are off sale.
-  if (p.slug === "barry-seal-flight-school-tee" || p.slug === "barry-seal-flight-school-black-tee") return false;
+  // Retain the original variant mappings while the full design is off sale.
+  if (p.slug === "barry-seal" || p.slug.startsWith("barry-seal-")) return false;
   return p.availableUntil == null || now < p.availableUntil;
 }
 

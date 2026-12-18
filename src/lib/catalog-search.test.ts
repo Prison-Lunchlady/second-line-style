@@ -9,7 +9,7 @@ const get = (s: string) => getProductBySlug(s)!;
 describe("catalog search", () => {
   it("finds exact product", () => assert.deepEqual(slugs("NOLA Nuke Tee"), ["nola-nuke-tee"]));
   it("matches partial tokens case-insensitively", () => {
-    assert.deepEqual(slugs("barry hood"), ["barry-seal-flight-school-hoodie"]);
+    assert.deepEqual(slugs("rai hood"), ["raising-hell-hoodie"]);
     assert.ok(slugs("LONG SLEEVE").includes("raising-hell-long-sleeve"));
   });
   it("maps fulfilled area codes onto existing Home Alone listings", () => {
@@ -30,12 +30,16 @@ describe("catalog search", () => {
 
 describe("related products", () => {
   it("prioritizes same family and never self", () => {
-    const r = relatedProducts(get("barry-seal-flight-school-hoodie")).map((m) => m.product.slug);
-    assert.equal(r[0], "barry-seal-flight-school-long-sleeve");
-    assert.ok(!r.includes("barry-seal-flight-school-hoodie"));
+    const r = relatedProducts(get("raising-hell-hoodie")).map((m) => m.product.slug);
+    assert.deepEqual(new Set(r.slice(0, 2)), new Set(["raising-hell", "raising-hell-long-sleeve"]));
+    assert.ok(!r.includes("raising-hell-hoodie"));
   });
-  it("keeps hidden tees out of search, recommendations and direct lookup", () => {
-    for (const s of ["barry-seal-flight-school-tee", "barry-seal-flight-school-black-tee"]) {
+  it("keeps every Barry Seal design out of search, recommendations and direct lookup", () => {
+    assert.deepEqual(slugs("barry seal"), []);
+    assert.deepEqual(slugs("flight school"), []);
+    assert.ok(!searchableCatalog().some(p => p.slug.startsWith("barry-seal-")));
+    for (const garment of ["tee", "black-tee", "hoodie", "long-sleeve"]) {
+      const s = "barry-seal-flight-school-" + garment;
       assert.equal(getProductBySlug(s), undefined);
       assert.ok(!slugs("barry").includes(s));
       assert.ok(PRODUCTS.every(p => !relatedProducts(p).some(m => m.product.slug === s)));
